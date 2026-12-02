@@ -730,3 +730,6 @@ body.plain {
 .rb.mute.muted .slash { display: block; }
 .rb.mute.muted .wave { display: none; }
 .rb.mute .spk { display: block; }
+
+/* Phones: no side padding on the control strip, so the switch and buttons center on the TV face. */
+@media (max-width: 699px) { .ctlpanel { padding-left: 0; padding-right: 0; } .ctlpanel > * { max-width: 100%; } }

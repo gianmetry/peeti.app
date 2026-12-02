@@ -539,3 +539,28 @@ body.plain {
   .clock { font-size: 20cqw; } .tvpet { width: 17cqw; height: 17cqw; left: calc(50% - 8.5cqw); } .osd { font-size: 4cqw; }
   .scr-inner small { font-size: 4.6cqw; }
 }
+
+/* Header built from the app icon: lime glow, aqua blob, plum hand-drawn ink. */
+.mod.top {
+  background: radial-gradient(circle at 18% 30%, #e2ff94 0%, #c5ff55 38%, #b3fb35 100%);
+  border-radius: 38px 16px 16px 16px;
+}
+.appicon { border: 3px solid var(--plum); border-radius: 18px; box-shadow: 3px 3px 0 var(--plum); transform: rotate(-4deg); }
+.wordmark { font-size: 3rem; letter-spacing: .02em; padding-right: .22em; -webkit-text-stroke: 0; paint-order: normal; text-shadow: none; }
+.wordmark > span {
+  color: var(--aqua) !important;
+  animation: bob 2.6s ease-in-out infinite !important;
+  -webkit-text-stroke: 6px var(--plum);
+  paint-order: stroke fill;
+  text-shadow: 3px 4px 0 var(--plum);
+  transform-origin: 50% 80%;
+}
+.wordmark > span:nth-child(1) { --r: -6deg; } .wordmark > span:nth-child(2) { --r: 3deg; animation-delay: -.4s !important; }
+.wordmark > span:nth-child(3) { --r: -2deg; animation-delay: -.8s !important; } .wordmark > span:nth-child(4) { --r: 5deg; animation-delay: -1.2s !important; }
+.wordmark > span:nth-child(5) { --r: -4deg; animation-delay: -1.6s !important; }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-4px) rotate(calc(var(--r, 0deg) * -.5)); } }
+@media (prefers-reduced-motion: reduce) { .wordmark > span { animation: none !important; transform: rotate(var(--r, 0deg)); } }
+.tagline { display: inline-block; margin-top: 8px; padding: 2px 12px 3px; background: var(--plum); color: #c5ff55; border-radius: 999px; font-size: .95rem; transform: rotate(-1.5deg); box-shadow: 2px 2px 0 rgba(26, 20, 77, .35); }
+.top .store { background: var(--plum); opacity: 1; }
+.top .store[aria-disabled="true"] { opacity: .92; }
+@media (max-width: 520px) { .wordmark { font-size: 2.3rem; } .wordmark > span { -webkit-text-stroke-width: 5px; } .tagline { font-size: .75rem; padding: 1px 9px 2px; } }

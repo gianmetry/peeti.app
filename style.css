@@ -458,3 +458,54 @@ body.plain {
 .opts { justify-content: center; }
 .demo > p.small:last-child { text-align: center; }
 @media (max-width: 560px) { .led7 { font-size: 1.35rem; } .sp .etch { font-size: .5rem; } .statpanel { gap: 7px; padding: 7px; } }
+
+/* Realistic hardware pass: matte plastic, soft shadows, thin seams. */
+.tv { padding-top: 0; padding-left: 12px; }
+.tvbody {
+  background: linear-gradient(165deg, #dcdcd7 0%, #c4c4bf 45%, #aeaea9 100%);
+  border: 1px solid #7d7d78; outline: 0; border-radius: 16px; padding: 8px 12px 10px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -3px 5px rgba(0,0,0,.18), inset 2px 0 3px rgba(255,255,255,.35),
+              0 14px 22px rgba(0,0,0,.45), 0 2px 0 #6f6f6a;
+}
+.tvbody::before { border-radius: 8px 0 0 8px; box-shadow: -2px 3px 6px rgba(0,0,0,.35); }
+.tvtop { height: 28px; }
+.etch { text-shadow: 0 1px 0 rgba(255,255,255,.8), 0 -1px 0 rgba(0,0,0,.12); }
+.plight { border: 1px solid rgba(0,0,0,.6); box-shadow: 0 0 4px currentColor, inset 0 1px 1px rgba(255,255,255,.6); }
+.cwin { border: 1px solid #5d5d58; border-radius: 4px; box-shadow: inset 0 1px 3px #000, 0 1px 0 rgba(255,255,255,.7); background: #050805; }
+/* Screen sits in a deep, dark bezel. */
+.screen {
+  margin: 3px 0 0; border: 0; border-radius: 10% / 13%;
+  box-shadow: 0 0 0 7px #2b2c30, 0 0 0 8px #101114, 0 1px 0 9px rgba(255,255,255,.55), inset 0 0 28px rgba(0,0,0,.95), inset 0 0 3px #000;
+}
+.tvtitle { margin: 0 0 10px; }
+.chin { margin-top: 15px; gap: 6px; }
+.key {
+  border: 1px solid rgba(0,0,0,.5); border-radius: 6px; padding: 7px 0 6px; color: rgba(20,16,50,.85);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,0) 55%, rgba(0,0,0,.14));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 2px 0 rgba(0,0,0,.4), 0 3px 4px rgba(0,0,0,.25);
+}
+.key:active { transform: translateY(2px); box-shadow: inset 0 1px 2px rgba(0,0,0,.35); }
+.key.k1 { background-color: #e8892a; } .key.k2 { background-color: #3bbfe0; } .key.k3 { background-color: #e86aa8; } .key.k4 { background-color: #a98af0; }
+.tvhint { margin-top: 8px; }
+
+.remote {
+  background: linear-gradient(170deg, #d2d2cd, #aaaaa5); border: 1px solid #7d7d78; border-radius: 22px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 -3px 5px rgba(0,0,0,.16), 0 12px 18px rgba(0,0,0,.4);
+}
+.ir { border: 1px solid #2a0a10; background: #3a0c16; box-shadow: inset 0 1px 2px #000; }
+.rb .g { border: 1px solid rgba(0,0,0,.55); box-shadow: inset 0 2px 2px rgba(255,255,255,.55), inset 0 -3px 4px rgba(0,0,0,.25), 0 3px 0 rgba(0,0,0,.45), 0 5px 6px rgba(0,0,0,.25); }
+.rb:active:not(:disabled) .g { transform: translateY(3px); box-shadow: inset 0 2px 4px rgba(0,0,0,.35); }
+.rb.start .g { background: #5fcf36; } .rb.stop .g { background: #de2c35; } .rb.reset .g { background: #f1d21f; }
+
+.plate {
+  background: linear-gradient(170deg, #f3f1e6, #dcd9c8); border: 1px solid #9a9786; border-radius: 10px;
+  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 3px rgba(0,0,0,.1), 0 8px 14px rgba(0,0,0,.35);
+}
+.slot { border: 1px solid #111; background: #26242c; border-radius: 6px; box-shadow: inset 0 2px 4px #000; }
+.rocker { border: 1px solid #55524a; box-shadow: 0 2px 3px rgba(0,0,0,.4); }
+
+.statpanel {
+  background: linear-gradient(170deg, #d6d6d1, #b4b4af); border: 1px solid #7d7d78; outline: 0; border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 -3px 5px rgba(0,0,0,.15), 0 10px 16px rgba(0,0,0,.35);
+}
+.led7 { border: 1px solid #5d5d58; border-radius: 4px; box-shadow: inset 0 2px 5px #000, 0 1px 0 rgba(255,255,255,.7); }

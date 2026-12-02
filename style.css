@@ -673,3 +673,10 @@ body.plain {
 .faq[open] summary::after { content: "\2212"; }
 .faq summary:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
 .faq p { margin: 0; padding: 0 14px 14px; }
+
+/* Vintage layout: title, then the screen, then every control under the screen. */
+.tvtop { display: flex; justify-content: flex-start; height: auto; margin: 0 0 8px; }
+.ctlpanel { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px clamp(16px, 6cqw, 40px); margin: 12px 0 12px; }
+.ctlpanel .rctl { flex: 0 1 auto; margin: 0; }
+.ctlpanel .tc { margin: 0; }
+@media (max-width: 560px) { .ctlpanel { flex-direction: column; gap: 12px; } }

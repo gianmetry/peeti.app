@@ -1030,7 +1030,6 @@ function drawNoise() {
 }
 function tvWall() {
   const n = new Date();
-  $('#tvTime').textContent = n.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: false }).replace(/^(\d):/, '0$1:');
   $('#tvDate').textContent = n.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase();
 }
 tvWall();

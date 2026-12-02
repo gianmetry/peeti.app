@@ -70,6 +70,10 @@ function traitsFor(name) {
 /* ---------- The pet ---------- */
 
 function faceFor(o, blinking) {
+  if (o.act === 'eat') return { l: 'happy', r: 'happy', m: (o.af % 2 === 0) ? 'open' : 'smile' };
+  if (o.act === 'wash') return { l: 'closed', r: 'closed', m: 'smile' };
+  if (o.act === 'love') return { l: 'happy', r: 'happy', m: 'smile' };
+  if (o.act === 'meditate') return { l: 'closed', r: 'closed', m: 'flat' };
   if (o.action === 'read') return { l: 'open', r: 'open', m: 'flat', glasses: true };
   if (o.action === 'party') return { l: 'happy', r: 'happy', m: 'open' };
   const mood = o.mood;
@@ -233,7 +237,7 @@ function drawPet(ctx, cssSide, o) {
   pen(rim, { closed: true, width: penW * 0.55, color: rgba(C.plum, 0.7), amount: 2.0 });
 
   // Face.
-  const look = faceFor({ mood, action: o.action }, blinking);
+  const look = faceFor({ mood, action: o.action, act: o.act, af: o.af | 0 }, blinking);
   const eyeDX = rx * 0.36;
   const eyeY = cy - ry * 0.12;
   const mouthY = cy + ry * 0.3;
@@ -274,6 +278,56 @@ function drawPet(ctx, cssSide, o) {
     case 'frown': pen([[cx - 6, mouthY + 3], [cx - 2, mouthY], [cx + 2, mouthY], [cx + 6, mouthY + 3]]); break;
     case 'small': blob(cx, mouthY + 2, 2.2, 2.5, { fill: INK }); break;
     case 'open': blob(cx, mouthY + 3, 5, 6, { fill: rgba(C.red) }); break;
+  }
+
+
+  // Care effects for the TV demo: food, bubbles, hearts, sparkles.
+  if (o.act) {
+    const f = o.af | 0, p = o.ap || 0;
+    const star = (x, y, s, fill) => {
+      const q = new Path2D();
+      q.moveTo(x, y - s); q.quadraticCurveTo(x, y, x + s, y); q.quadraticCurveTo(x, y, x, y + s);
+      q.quadraticCurveTo(x, y, x - s, y); q.quadraticCurveTo(x, y, x, y - s);
+      ctx.fillStyle = fill; ctx.fill(q);
+    };
+    const heart = (x, y, s) => {
+      const q = new Path2D();
+      q.moveTo(x, y + s * 0.9);
+      q.bezierCurveTo(x - s * 1.6, y - s * 0.2, x - s * 0.8, y - s * 1.3, x, y - s * 0.4);
+      q.bezierCurveTo(x + s * 0.8, y - s * 1.3, x + s * 1.6, y - s * 0.2, x, y + s * 0.9);
+      ctx.fillStyle = rgba(C.pink); ctx.fill(q);
+      ctx.strokeStyle = INK; ctx.lineWidth = penW * 0.6; ctx.stroke(q);
+    };
+    if (o.act === 'eat') {
+      const s = 7 * (1 - p * 0.65);
+      const fx = cx + 24 - p * 15, fy = mouthY - 2 - Math.sin(p * Math.PI) * 4;
+      blob(fx, fy, s, s, { fill: rgba(C.red) });
+      pen([[fx, fy - s], [fx + 1.5, fy - s - 3]], { width: penW * 0.6, amount: 0.1 });
+      blob(fx + 2.5, fy - s - 2, 2.2, 1.3, { fill: rgba(C.lime), outline: false });
+      for (let i = 0; i < 3; i++) {
+        const k = (f + i * 2) % 6;
+        blob(cx - 9 + i * 9 + (k % 2) * 2, mouthY + 6 + k * 1.2, 1.2, 1.2, { fill: rgba(C.yellow), outline: false });
+      }
+    } else if (o.act === 'wash') {
+      for (let i = 0; i < 7; i++) {
+        const bx = cx + (i - 3) * 11 + Math.sin(f / 2 + i) * 3;
+        const by = cy + ry + 6 - ((f * 6 + i * 19) % 80);
+        const br = 2.6 + (i % 3) * 1.6;
+        blob(bx, by, br, br, { fill: rgba(C.white, 0.55), width: penW * 0.55 });
+      }
+      if (p > 0.7) { star(cx - rx * 0.8, cy - ry * 0.6, 5, rgba(C.white)); star(cx + rx * 0.7, cy - ry * 0.2, 4, rgba(C.yellow)); }
+    } else if (o.act === 'love') {
+      for (let i = 0; i < 4; i++) {
+        const ph = ((f + i * 3) % 12) / 12;
+        heart(cx + (i - 1.5) * 15 + Math.sin(ph * 6) * 3, cy - ry * 0.4 - ph * 38, 3.4 + (i % 2) * 1.5);
+      }
+    } else if (o.act === 'meditate') {
+      for (let i = 0; i < 4; i++) {
+        const a = f / 5 + i * (Math.PI / 2);
+        star(cx + Math.cos(a) * (rx + 12), cy - ry * 0.2 + Math.sin(a) * (ry * 0.8), 3.5 + (i % 2) * 1.5, rgba(i % 2 ? C.yellow : C.skyPop));
+      }
+      pen([[cx - 14, cy + ry + 6], [cx + 14, cy + ry + 6]], { width: penW * 0.6, color: rgba(C.skyPop, 0.9), amount: 0.2 });
+    }
   }
 
   // One rainbow bead for every day lived, in an arc over the head.
@@ -769,6 +823,7 @@ function recordSession() {
   store.save(s);
 }
 
+let care = null; // the TV pet's current care action
 const el = {
   clock: $('#clock'), fill: $('#tvfill'), tv: $('#tv'), modeLbl: $('#modeLabel'), start: $('#startBtn'), startLbl: $('#startLbl'), stop: $('#stopBtn'), reset: $('#resetBtn'), sw: $('#modeSwitch'), today: $('#statToday'), streak: $('#statStreak'), total: $('#statTotal'),
   sound: $('#optSound'), notify: $('#notifyBtn'), note: $('#notifyNote'), deskStatus: $('#deskStatus'),
@@ -810,6 +865,7 @@ function renderTimer() {
   el.modeLbl.textContent = tm.mode === 'focus' ? 'FOCUS' : 'RELAX';
   el.startLbl.textContent = tm.left < total && !tm.running ? 'RESUME' : 'START';
   el.start.disabled = tm.running;
+  if (care) $('#tvDay').textContent = care.msg;
   el.stop.disabled = !tm.running;
   el.sw.setAttribute('aria-checked', String(tm.mode === 'relax'));
   el.clock.setAttribute('aria-label', `${tm.mode === 'focus' ? 'Focus' : 'Relax'} timer ${fmt(tm.left)}`);
@@ -908,6 +964,40 @@ el.sw.addEventListener('click', () => {
   el.sw.classList.remove('clicked'); void el.sw.offsetWidth; el.sw.classList.add('clicked');
 });
 
+// FEED / CLEAN / LOVE / CHILL: the demo pet on the TV does the thing.
+const CARE = {
+  feed:  { act: 'eat',      dur: 2400, msg: 'NOM NOM!', tones: [520, 660, 520, 660] },
+  clean: { act: 'wash',     dur: 2600, msg: 'SPLISH!',  tones: [880, 1100, 1320] },
+  love:  { act: 'love',     dur: 1800, msg: 'AWWW!',    tones: [660, 880, 1100] },
+  chill: { act: 'meditate', dur: 3000, msg: 'AHHH...',  tones: [330, 440] },
+};
+function careSound(tones) {
+  if (!el.sound.checked) return;
+  ensureAudio();
+  if (!audio) return;
+  try {
+    const t = audio.currentTime;
+    tones.forEach((f, i) => {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t + i * 0.09);
+      g.gain.exponentialRampToValueAtTime(0.1, t + i * 0.09 + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.09 + 0.12);
+      o.connect(g).connect(audio.destination);
+      o.start(t + i * 0.09); o.stop(t + i * 0.09 + 0.14);
+    });
+  } catch (e) { /* ignore */ }
+}
+document.querySelectorAll('.key[data-care]').forEach((b) => {
+  b.addEventListener('click', () => {
+    const c = CARE[b.dataset.care];
+    care = { act: c.act, msg: c.msg, t0: performance.now(), dur: reduce ? 1200 : c.dur };
+    careSound(c.tones);
+    $('#tvDay').textContent = c.msg;
+    dirty = true;
+  });
+});
+
 function refreshNote() {
   if (!('Notification' in window)) { el.notify.hidden = true; return; }
   if (Notification.permission === 'granted') { el.notify.hidden = true; el.note.textContent = 'Alerts are on: Peeti will tap you when a session ends.'; }
@@ -951,8 +1041,16 @@ setInterval(tvWall, 5000);
 
 function frame(ts) {
   const tick = reduce ? 0 : Math.floor(ts / 250);
-  if (tick !== frame.lastTick || dirty) {
+  let act = null;
+  if (care) {
+    const prog = (ts - care.t0) / care.dur;
+    if (prog >= 1) { care = null; dirty = true; renderTimer(); }
+    else act = { act: care.act, af: Math.floor((ts - care.t0) / 140), ap: Math.max(0, prog) };
+  }
+  const actKey = act ? act.af : -1;
+  if (tick !== frame.lastTick || dirty || actKey !== frame.lastAct) {
     frame.lastTick = tick;
+    frame.lastAct = actKey;
     dirty = false;
     const relaxing = tm.mode === 'relax';
     const petOpts = relaxing ? {
@@ -962,7 +1060,9 @@ function frame(ts) {
       action: tm.running ? 'read' : null, desk: true, steam: tm.running, ageDays: pet.age,
     };
     paintPet(deskCanvas, deskDims, petOpts);
-    paintPet(tvCanvas, tvDims, petOpts);
+    paintPet(tvCanvas, tvDims, act ? {
+      name: displayName(), mood: 'happy', color: pet.color, tick, still: reduce, ageDays: pet.age, ...act,
+    } : petOpts);
   }
   if (!reduce && ts - lastNoise > 200) { lastNoise = ts; drawNoise(); }
   if (!reduce && ts - lastBg > 1000 / Backgrounds[theme].fps) {

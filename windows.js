@@ -90,6 +90,12 @@ document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape' && win && !win.hidden) closeWin();
 });
 document.querySelectorAll('[data-win]').forEach(function (el) {
+  if (!el.querySelector('.more')) {
+    var m = document.createElement('span');
+    m.className = 'more';
+    m.textContent = 'click for more \u25B8';
+    el.appendChild(m);
+  }
   var go = function () { open(el.dataset.win, el); };
   el.addEventListener('click', go);
   el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });

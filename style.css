@@ -621,3 +621,7 @@ body.plain {
 
 .chinlbl { text-align: center; font-size: .5rem; letter-spacing: .08em; margin: 10px 0 -8px; }
 @media (max-width: 560px) { .chinlbl { font-size: .46rem; letter-spacing: .05em; } }
+
+/* "click for more" tags on the boxes that open pop-ups */
+.more { display: block; margin-top: 7px; font-size: .62rem; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; text-decoration: underline; opacity: .75; }
+[data-win]:hover .more, [data-win]:focus-visible .more { opacity: 1; }

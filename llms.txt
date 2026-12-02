@@ -1,6 +1,6 @@
 # Peeti
 
-> Peeti is a pomodoro focus timer with a virtual pet. The iPhone and Apple Watch app lets you work in 25-minute focus sessions, then feed, clean, love and rest a doodle pet that grows into a one-of-a-kind character over 30 days. The website also has a free pomodoro focus timer that runs in your browser. No account, no ads, no tracking.
+> Peeti is a pomodoro focus timer with a virtual pet. The iPhone and Apple Watch app lets you work in 25-minute focus sessions, then feed, clean, love and rest a doodle pet that grows into a one-of-a-kind character over 30 days. The website also has a free pomodoro focus timer that runs in your browser. The app has no account, no ads and no tracking.
 
 Peeti is made by Gianmarco Pastore in Los Angeles, California. The app is for iPhone (iOS 17 and later) with an Apple Watch companion, and is free to download. The App Store link is not live yet; this file will be updated when it is.
 
@@ -8,7 +8,7 @@ Peeti is made by Gianmarco Pastore in Los Angeles, California. The app is for iP
 
 - [Home and free web focus timer](https://peeti.app/): The pomodoro timer (Focus 25 minutes, Relax 5 minutes) with a streak counter saved in your browser, a live demo of the pet, and an explanation of needs, HP and skills.
 - [Support](https://peeti.app/support/): Help and contact for the app.
-- [Privacy policy](https://peeti.app/privacy/): Peeti needs no account, shows no ads and does not track you. Pet data stays on your device.
+- [Privacy policy](https://peeti.app/privacy/): The app needs no account, shows no ads and does not track you; pet data stays on your device. The website can use optional, opt-in Google Analytics.
 
 ## How Peeti works
 

@@ -733,3 +733,12 @@ body.plain {
 
 /* Phones: no side padding on the control strip, so the switch and buttons center on the TV face. */
 @media (max-width: 699px) { .ctlpanel { padding-left: 0; padding-right: 0; } .ctlpanel > * { max-width: 100%; } }
+
+/* Analytics choice banner */
+.anbanner { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 9999; max-width: 720px; margin: 0 auto; background: var(--plum); color: #fff; border: 3px solid #fff; outline: 3px solid var(--plum); border-radius: 14px; padding: 12px 14px; display: grid; gap: 10px; box-shadow: 0 6px 0 rgba(0,0,0,.35); font-size: .85rem; }
+.anbanner p { margin: 0; }
+.anbanner a { color: var(--yellow); }
+.anbanner b { color: var(--yellow); }
+.anbtns { display: flex; gap: 10px; flex-wrap: wrap; }
+.anbtns .pill { font-size: .85rem; padding: .3em 1em; }
+.anbtns .anno { background: #fff; color: var(--plum); }

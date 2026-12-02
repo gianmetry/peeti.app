@@ -767,7 +767,7 @@ COLORS.forEach(([label, col]) => {
   b.className = 'swatch'; b.title = label; b.setAttribute('aria-label', label);
   b.style.background = rgba(col); b.dataset.color = label;
   b.setAttribute('aria-pressed', String(col === pet.color));
-  b.addEventListener('click', () => { pet.color = col; syncPetUI(); });
+  b.addEventListener('click', () => { pet.color = col; syncPetUI(); track('pet_color', { color: label }); });
   swatchEl.appendChild(b);
 });
 
@@ -783,10 +783,13 @@ function syncPetUI() {
 }
 nameInput.addEventListener('input', () => { pet.name = nameInput.value; syncPetUI(); renderTimer(); });
 ageInput.addEventListener('input', () => { pet.age = Number(ageInput.value); syncPetUI(); });
+ageInput.addEventListener('change', () => track('pet_age_change', { age: pet.age }));
+nameInput.addEventListener('change', () => track('pet_name_change'));
 ageInput.value = String(pet.age);
 
 /* ---------- Focus timer ---------- */
 
+const track = (n, o) => { if (window.peetiTrack) window.peetiTrack(n, o); };
 const DUR = {
   focus: clamp(Number(qs.get('focus')) || 25 * 60, 1, 3600),
   relax: clamp(Number(qs.get('relax')) || 5 * 60, 1, 3600),
@@ -899,6 +902,7 @@ function setMode(mode, run) {
 }
 
 function complete() {
+  track(tm.mode === 'focus' ? 'focus_complete' : 'relax_complete', { minutes: Math.round(DUR[tm.mode] / 60) });
   if (tm.mode === 'focus') {
     recordSession();
     chime();
@@ -911,6 +915,11 @@ function complete() {
     flashMsg = '✓ Rest is over! - Peeti';
     setMode('focus', false);
   }
+}
+
+function elapsedS() {
+  const left = tm.running ? Math.max(0, Math.ceil((tm.endAt - Date.now()) / 1000)) : tm.left;
+  return Math.max(0, DUR[tm.mode] - left);
 }
 
 function tickTimer() {
@@ -932,17 +941,19 @@ el.start.addEventListener('click', () => {
   if ('Notification' in window && Notification.permission === 'default') {
     try { Notification.requestPermission().then(() => { el.notify.hidden = Notification.permission !== 'default'; refreshNote(); }); } catch (e) { /* ignore */ }
   }
+  track('timer_start', { mode: tm.mode, resumed: tm.left < DUR[tm.mode] });
   tm.running = true;
   tm.endAt = Date.now() + tm.left * 1000;
   renderTimer();
 });
 el.stop.addEventListener('click', () => {
   if (!tm.running) return;
+  track('timer_stop', { mode: tm.mode, elapsed_s: elapsedS() });
   tm.running = false;
   tm.left = Math.max(0, Math.ceil((tm.endAt - Date.now()) / 1000));
   renderTimer();
 });
-el.reset.addEventListener('click', () => setMode(tm.mode, false));
+el.reset.addEventListener('click', () => { track('timer_reset', { mode: tm.mode, elapsed_s: elapsedS(), was_running: tm.running }); setMode(tm.mode, false); });
 
 // The light switch: up is Focus, down is Relax. It clicks, with a little sound.
 function switchClick() {
@@ -963,6 +974,7 @@ function switchClick() {
   } catch (e) { /* ignore */ }
 }
 el.sw.addEventListener('click', () => {
+  track('mode_switch', { to: tm.mode === 'focus' ? 'relax' : 'focus', was_running: tm.running });
   setMode(tm.mode === 'focus' ? 'relax' : 'focus', false);
   switchClick();
   el.sw.classList.remove('clicked'); void el.sw.offsetWidth; el.sw.classList.add('clicked');
@@ -996,6 +1008,7 @@ document.querySelectorAll('.key[data-care]').forEach((b) => {
   b.addEventListener('click', () => {
     const c = CARE[b.dataset.care];
     care = { act: c.act, msg: c.msg, t0: performance.now(), dur: reduce ? 1200 : c.dur };
+    track('care_action', { type: b.dataset.care });
     careSound(c.tones);
     el.deskStatus.textContent = c.msg;
     dirty = true;
@@ -1013,6 +1026,7 @@ function renderMute() {
 $('#muteBtn').addEventListener('click', () => {
   snd.checked = !snd.checked;
   try { localStorage.setItem('peetiMuted', snd.checked ? '0' : '1'); } catch (e) { /* ignore */ }
+  track('mute_toggle', { muted: !snd.checked });
   renderMute();
   osdMsg = snd.checked ? 'SOUND ON' : 'MUTED'; osdUntil = performance.now() + 1600;
   $('#tvDay').textContent = osdMsg;
@@ -1027,13 +1041,16 @@ function refreshNote() {
   else if (Notification.permission === 'denied') { el.notify.hidden = true; el.note.textContent = 'Notifications are blocked in your browser settings, so you will only hear the chime.'; }
 }
 if ('Notification' in window) {
-  el.notify.addEventListener('click', () => { Notification.requestPermission().then(refreshNote); });
+  el.notify.addEventListener('click', () => { Notification.requestPermission().then((r) => { track('notifications_choice', { permission: r }); refreshNote(); }); });
   refreshNote();
 } else {
   el.notify.hidden = true;
 }
 
 /* ---------- Store button ---------- */
+
+document.querySelectorAll('.store').forEach((a) => a.addEventListener('click', () => track('app_store_click', { live: !!APP_STORE_URL })));
+document.querySelectorAll('details.faq').forEach((d) => d.addEventListener('toggle', () => { if (d.open) track('faq_open', { question: d.querySelector('summary').textContent.slice(0, 80) }); }));
 
 if (APP_STORE_URL) {
   document.querySelectorAll('.store').forEach((a) => {

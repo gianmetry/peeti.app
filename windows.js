@@ -59,6 +59,7 @@ function closeWin() {
   if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
 function open(k, from) {
+  if (window.peetiTrack) window.peetiTrack('popup_open', { topic: k });
   if (win) { win.hidden = false; showChip(false); render(k); return; }
   lastFocus = from;
   win = document.createElement('div');
@@ -114,6 +115,8 @@ var THEMES = [
   ['rainbow', 'Rainbow Sky', 'linear-gradient(180deg,#5b4a8a,#e8708a 45%,#ffb050 75%,#ffe08a)']
 ];
 function openBg() {
+  function applyTheme() { if (P) P.setTheme(sel); if (window.peetiTrack) window.peetiTrack('background_change', { theme: sel }); }
+  if (window.peetiTrack) window.peetiTrack('bg_dialog_open');
   if (win) { win.remove(); win = null; showChip(false); }
   lastFocus = document.getElementById('bgBtn');
   var P = window.__peeti, sel = P ? P.getTheme() : 'space';
@@ -145,14 +148,14 @@ function openBg() {
     var b = document.createElement('button');
     b.setAttribute('role', 'option'); b.dataset.t = t[0]; b.textContent = t[1];
     b.addEventListener('click', function () { sel = t[0]; paint(); });
-    b.addEventListener('dblclick', function () { if (P) P.setTheme(sel); closeWin(); });
+    b.addEventListener('dblclick', function () { applyTheme(); closeWin(); });
     list.appendChild(b);
   });
   paint();
   win.querySelector('.w-close').addEventListener('click', closeWin);
   win.querySelector('#xpCancel').addEventListener('click', closeWin);
-  win.querySelector('#xpApply').addEventListener('click', function () { if (P) P.setTheme(sel); });
-  win.querySelector('#xpOk').addEventListener('click', function () { if (P) P.setTheme(sel); closeWin(); });
+  win.querySelector('#xpApply').addEventListener('click', applyTheme);
+  win.querySelector('#xpOk').addEventListener('click', function () { applyTheme(); closeWin(); });
   win.querySelector('.w-min').addEventListener('click', function () { win.hidden = true; showChip(true); });
   win.querySelector('.w-max').addEventListener('click', function () { win.classList.toggle('full'); });
   win.querySelector('.xp-list button[aria-selected="true"]').focus();

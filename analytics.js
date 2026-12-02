@@ -1,15 +1,14 @@
-/* Peeti web analytics: Google Tag Manager, opt-in only.
+/* Peeti web analytics: Google Analytics 4, opt-in only.
  *
- * The container below loads ONLY after the visitor presses "Yes, count me".
- * Inside GTM, add a Google tag (GA4) with your Measurement ID, firing on "Initialization - All Pages".
- * Events are sent with gtag('event', ...) and also pushed to dataLayer as {event: name, ...params},
- * so you can trigger other tags from them. Global Privacy Control and Do Not Track are respected.
- * No names, pet names or other typed text are ever sent.
- * Leave GTM_ID empty to keep analytics fully off: no banner, no requests.
+ * Google loads ONLY after the visitor presses "Yes, count me". Global Privacy Control and Do Not Track
+ * are respected. No names, pet names or other typed text are ever sent.
+ * Set GA_ID (direct) or GTM_ID (Tag Manager, with a Google tag inside it), not both.
+ * Leave both empty to keep analytics fully off: no banner, no requests.
  */
 (function () {
   'use strict';
-  var GTM_ID = 'GTM-T6BCC963';
+  var GA_ID = 'G-THM4VRBC5H';   // Google Analytics 4 Measurement ID (loaded directly)
+  var GTM_ID = '';              // Optional: a Google Tag Manager container ID. Use this OR GA_ID, not both.
 
   var KEY = 'peetiAnalytics'; // 'granted' | 'denied'
   var loaded = false;
@@ -21,18 +20,27 @@
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
 
+  var ON = !!(GA_ID || GTM_ID);
   function load() {
-    if (loaded || !GTM_ID) return;
+    if (loaded || !ON) return;
     loaded = true;
     gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
-    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
     var s = document.createElement('script');
     s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM_ID);
+    if (GTM_ID) {
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM_ID);
+    } else {
+      window['ga-disable-' + GA_ID] = false;
+      gtag('js', new Date());
+      gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+    }
     document.head.appendChild(s);
   }
   function unload() {
-    if (!GTM_ID) return;
+    if (!ON) return;
+    if (GA_ID) window['ga-disable-' + GA_ID] = true;
     if (loaded) gtag('consent', 'update', { analytics_storage: 'denied' });
     try {
       document.cookie.split(';').forEach(function (c) {
@@ -44,12 +52,10 @@
 
   // Everything else calls this. It does nothing unless the visitor said yes.
   window.peetiTrack = function (name, params) {
-    if (!GTM_ID || !loaded || get() !== 'granted') return;
+    if (!ON || !loaded || get() !== 'granted') return;
     try {
       gtag('event', name, params || {});
-      var o = { event: name };
-      for (var k in (params || {})) o[k] = params[k];
-      window.dataLayer.push(o);
+      if (GTM_ID) { var o = { event: name }; for (var k in (params || {})) o[k] = params[k]; window.dataLayer.push(o); }
     } catch (e) { /* ignore */ }
   };
 
@@ -74,7 +80,7 @@
   }
 
   function init() {
-    if (!GTM_ID) return;
+    if (!ON) return;
     addFooterLink();
     if (optOut) { unload(); return; }
     var c = get();

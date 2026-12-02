@@ -44,17 +44,6 @@
         <p>One switch, one TV, one remote. Flip to <b>Focus</b> for 25 minutes or <b>Relax</b> for 5. Free to use as often as you like, and it keeps your streak right in this browser.</p>
 
         <div class="deck">
-          <div class="swcol">
-            <button class="lswitch" id="modeSwitch" role="switch" aria-checked="false" aria-label="Timer mode switch. Up is Focus, down is Relax.">
-              <span class="plate">
-                <span class="lbl up">FOCUS</span>
-                <span class="slot"><span class="rocker"></span></span>
-                <span class="lbl dn">RELAX</span>
-                <i class="screw s1"></i><i class="screw s2"></i>
-              </span>
-            </button>
-          </div>
-
           <div class="tv" id="tv">
             <div class="tvbody">
               <div class="tvtop" aria-hidden="true">
@@ -68,7 +57,7 @@
                   <div class="clock" id="clock" role="timer" aria-live="off">25:00</div>
                   <div class="tvbar" aria-hidden="true"><i id="tvfill"></i></div>
                 </div>
-                <canvas class="tvpet" id="tvPet" width="120" height="120" aria-hidden="true"></canvas>
+                <canvas class="tvpet" id="tvPet" width="160" height="160" aria-hidden="true"></canvas>
                 <div class="osd top" aria-hidden="true"><span id="tvName">PEETI</span><span id="tvDay">DAY 7</span></div>
                 <div class="osd bot" aria-hidden="true"><span class="rec"><i></i>REC</span><span id="tvDate">DEC 1</span></div>
                 <canvas class="noise" id="noise" width="64" height="48" aria-hidden="true"></canvas>
@@ -81,24 +70,32 @@
                 <button class="key k3" data-win="love" title="About Love">LOVE</button>
                 <button class="key k4" data-win="energy" title="About Energy">CHILL</button>
               </div>
+
+              <div class="ctlrow">
+                <button class="lswitch" id="modeSwitch" role="switch" aria-checked="false" aria-label="Timer mode switch. Up is Focus, down is Relax.">
+                  <span class="plate">
+                    <span class="lbl up">FOCUS</span>
+                    <span class="slot"><span class="rocker"></span></span>
+                    <span class="lbl dn">RELAX</span>
+                  </span>
+                </button>
+                <div class="rctl" role="group" aria-label="Remote control">
+                  <button class="rb start" id="startBtn"><span class="g">&#9654;&#xFE0E;</span><small id="startLbl">START</small></button>
+                  <button class="rb stop" id="stopBtn" disabled><span class="g">&#9632;</span><small>STOP</small></button>
+                  <button class="rb reset" id="resetBtn"><span class="g">&#8634;</span><small>RESET</small></button>
+                </div>
+              </div>
+
+              <div class="statpanel" role="group" aria-label="Your focus stats">
+                <div class="sp"><span class="led7" id="statToday">0</span><b class="etch">SESSIONS TODAY</b></div>
+                <div class="sp"><span class="led7" id="statStreak">0</span><b class="etch">DAY STREAK</b></div>
+                <div class="sp"><span class="led7" id="statTotal">0</span><b class="etch">FOCUS MINUTES</b></div>
+              </div>
               <div class="tvhint etch" id="tvHint" aria-hidden="true">FLIP SWITCH TO RELAX &#9660;</div>
             </div>
           </div>
-
-          <div class="remote" role="group" aria-label="Remote control">
-            <div class="ir" aria-hidden="true"></div>
-            <button class="rb start" id="startBtn"><span class="g">&#9654;&#xFE0E;</span><small id="startLbl">START</small></button>
-            <button class="rb stop" id="stopBtn" disabled><span class="g">&#9632;</span><small>STOP</small></button>
-            <button class="rb reset" id="resetBtn"><span class="g">&#8634;</span><small>RESET</small></button>
-            <div class="rgrill" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
         </div>
 
-        <div class="statpanel" role="group" aria-label="Your focus stats">
-          <div class="sp"><span class="led7" id="statToday">0</span><b class="etch">SESSIONS TODAY</b></div>
-          <div class="sp"><span class="led7" id="statStreak">0</span><b class="etch">DAY STREAK</b></div>
-          <div class="sp"><span class="led7" id="statTotal">0</span><b class="etch">FOCUS MINUTES</b></div>
-        </div>
         <div class="opts">
           <label><input type="checkbox" id="optSound" checked> Chime</label>
           <button class="pill" id="notifyBtn" style="font-size:.85rem;padding:.25em .8em">Enable alerts</button>

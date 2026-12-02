@@ -509,3 +509,33 @@ body.plain {
   box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 -3px 5px rgba(0,0,0,.15), 0 10px 16px rgba(0,0,0,.35);
 }
 .led7 { border: 1px solid #5d5d58; border-radius: 4px; box-shadow: inset 0 2px 5px #000, 0 1px 0 rgba(255,255,255,.7); }
+
+/* One-piece TV: keys, switch, remote buttons and stats all live on the face. */
+.deck { display: block; margin: 14px 0 6px; }
+.tv { padding-left: 14px; max-width: none; }
+.screen { aspect-ratio: 16 / 10; }
+.scr-inner { padding-bottom: 10cqw; }
+.scr-inner small { font-size: 4.4cqw; }
+.clock { font-size: 19cqw; }
+.tvpet { width: 15cqw; height: 15cqw; left: calc(50% - 7.5cqw); bottom: 4cqw; }
+.osd { font-size: 3.4cqw; }
+.osd.top { top: 4cqw; } .osd.bot { bottom: 4cqw; }
+.tvbar { height: 2.4cqw; width: 48cqw; border-width: .5cqw; }
+.ctlrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-top: 14px; padding: 10px 12px; background: linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.03)); border-radius: 12px; box-shadow: inset 0 2px 4px rgba(0,0,0,.25), 0 1px 0 rgba(255,255,255,.6); }
+.rctl { display: flex; gap: 16px; align-items: flex-start; }
+.plate { width: 200px; height: 64px; display: grid; grid-template-rows: none; grid-template-columns: auto 1fr auto; align-items: center; justify-items: center; padding: 0 12px; }
+.slot { width: 64px; height: 34px; }
+.rocker { transform: rotateY(24deg); background: linear-gradient(90deg, #fff 0 48%, #c9c5b8 52% 100%); }
+.lswitch[aria-checked="true"] .rocker { transform: rotateY(-24deg); background: linear-gradient(90deg, #c9c5b8 0 48%, #fff 52% 100%); }
+.lswitch:active .rocker { transform: rotateY(0) scale(.96); }
+.lbl { font-size: .66rem; }
+.statpanel { max-width: none; margin: 12px 0 0; padding: 0; background: none; border: 0; box-shadow: none; }
+.tvhint { margin-top: 10px; }
+@media (max-width: 560px) {
+  .tv { padding-left: 12px; }
+  .ctlrow { justify-content: center; }
+  .rctl { gap: 14px; }
+  .plate { width: 190px; }
+  .clock { font-size: 20cqw; } .tvpet { width: 17cqw; height: 17cqw; left: calc(50% - 8.5cqw); } .osd { font-size: 4cqw; }
+  .scr-inner small { font-size: 4.6cqw; }
+}

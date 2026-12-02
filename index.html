@@ -30,14 +30,7 @@
         <p class="tagline">Your Pomodoro Pet</p>
       </div>
     </div>
-    <div class="themes" role="group" aria-label="Page background">
-      <span class="label">Background:</span>
-      <button class="pill" data-theme="space" aria-pressed="true">Deep Space</button>
-      <button class="pill" data-theme="ocean" aria-pressed="false">Under The Sea</button>
-      <button class="pill" data-theme="lava" aria-pressed="false">Lava Land</button>
-      <button class="pill" data-theme="cave" aria-pressed="false">Crystal Cave</button>
-      <button class="pill" data-theme="rainbow" aria-pressed="false">Rainbow Sky</button>
-    </div>
+    <a class="pill store" id="store" href="#demo" aria-disabled="true"><small>Coming soon to the</small><b>App Store</b></a>
   </header>
 
   <div class="ticker" aria-hidden="true"><span>&#9733; NEW! Peeti: Your Pomodoro Pet for iPhone and Apple Watch &#9733; Focus for 25 minutes, then feed, clean and love your pet &#9733; Every name draws a different Peeti &#9733; No ads. No account. No tracking. &#9733; Try the free Focus timer demo below &#9733;</span></div>
@@ -45,19 +38,15 @@
   <noscript><div class="mod lemon">This page uses a little JavaScript for the animated pet and the Focus timer. Everything else works without it.</div></noscript>
 
   <section class="hero">
-    <div class="mod lemon intro">
-      <h2>Focus. Then care.</h2>
-      <p class="lead">Work for 25 minutes. Then feed, clean and cuddle a one-of-a-kind pet that grows up over 30 days.</p>
-      <p>Peeti is a tiny doodle companion for iPhone and Apple Watch. Work in focused sessions, take care of your pet in between, and watch a character that is truly yours grow, dream and graduate.</p>
-      <div class="cta">
-        <a class="pill store" id="store" href="#demo" aria-disabled="true"><small>Coming soon to the</small><b>App Store</b></a>
-        <a class="pill aquabtn" href="#demo">Try the demo &rarr;</a>
+    <div class="folder">
+      <div class="themes bgtabs" role="group" aria-label="Page background">
+        <button class="bgtab t1" data-theme="space" aria-pressed="true"><span class="long">Deep Space</span><span class="short">Space</span></button>
+        <button class="bgtab t2" data-theme="ocean" aria-pressed="false"><span class="long">Under The Sea</span><span class="short">Sea</span></button>
+        <button class="bgtab t3" data-theme="lava" aria-pressed="false"><span class="long">Lava Land</span><span class="short">Lava</span></button>
+        <button class="bgtab t4" data-theme="cave" aria-pressed="false"><span class="long">Crystal Cave</span><span class="short">Cave</span></button>
+        <button class="bgtab t5" data-theme="rainbow" aria-pressed="false"><span class="long">Rainbow Sky</span><span class="short">Sky</span></button>
       </div>
-      <div class="rainbow-rule" style="margin-top:18px"></div>
-      <p class="small" style="margin-top:12px">For iPhone (iOS 17 and up) with an Apple Watch companion. Free to download.</p>
-    </div>
-
-    <div class="mod sky demo" id="demo">
+      <div class="mod sky demo" id="demo">
       <h2>Try it: free Focus timer</h2>
       <p>25 minutes of focus, then a 5 minute rest. Your Peeti works at its desk while you do, then takes a nap. It keeps your streak right in this browser, and it is free to use as often as you like.</p>
 
@@ -109,6 +98,16 @@
         <span class="small" id="notifyNote"></span>
       </div>
       <p class="small" style="margin-top:10px">The countdown also shows in your tab title, so you can keep working in other tabs.</p>
+    </div>
+    </div>
+
+    <div class="mod lemon intro">
+      <h2>Focus. Then care.</h2>
+      <p class="lead">Work for 25 minutes. Then feed, clean and cuddle a one-of-a-kind pet that grows up over 30 days.</p>
+      <p>Peeti is a tiny doodle companion for iPhone and Apple Watch. Work in focused sessions, take care of your pet in between, and watch a character that is truly yours grow, dream and graduate.</p>
+      <div class="cta"><a class="pill aquabtn" href="#care">See how Peeti works &darr;</a></div>
+      <div class="rainbow-rule" style="margin-top:18px"></div>
+      <p class="small" style="margin-top:12px">For iPhone (iOS 17 and up) with an Apple Watch companion. Free to download.</p>
     </div>
   </section>
 

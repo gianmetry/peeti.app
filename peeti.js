@@ -1012,9 +1012,10 @@ if ('Notification' in window) {
 /* ---------- Store button ---------- */
 
 if (APP_STORE_URL) {
-  const a = $('#store');
-  a.href = APP_STORE_URL; a.removeAttribute('aria-disabled');
-  a.innerHTML = '<small>Download on the</small><b>App Store</b>';
+  document.querySelectorAll('.store').forEach((a) => {
+    a.href = APP_STORE_URL; a.removeAttribute('aria-disabled');
+    a.innerHTML = '<small>Download on the</small><b>App Store</b>';
+  });
 }
 
 /* ---------- TV extras: static noise, wall clock, date ---------- */

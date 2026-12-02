@@ -3,19 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Peeti: Your Pomodoro Pet</title>
-<meta name="description" content="Peeti is a pomodoro pet for iPhone and Apple Watch. Focus for 25 minutes, then feed, clean and care for a one-of-a-kind pet that grows over 30 days. Try the free web Focus timer.">
-<meta property="og:title" content="Peeti: Your Pomodoro Pet">
-<meta property="og:description" content="Focus for 25 minutes, then take care of your pet. Try the free Focus timer right in your browser.">
+<title>Peeti: Pomodoro Focus Timer + Virtual Pet for iPhone</title>
+<meta name="description" content="Free pomodoro focus timer for your browser, plus Peeti, a virtual pet for iPhone and Apple Watch. Focus 25 minutes, then feed, clean and care for your pet.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Peeti">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Peeti: Pomodoro Focus Timer + Virtual Pet for iPhone">
+<meta property="og:description" content="Free pomodoro focus timer in your browser. Focus for 25 minutes, then take care of Peeti, a one-of-a-kind virtual pet for iPhone and Apple Watch.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://peeti.app/">
 <meta property="og:image" content="https://peeti.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="590">
+<meta property="og:image:alt" content="Peeti, a doodle blue pet, with the words Your Pomodoro Pet">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Peeti: Pomodoro Focus Timer + Virtual Pet for iPhone">
+<meta name="twitter:description" content="Free pomodoro focus timer in your browser. Focus for 25 minutes, then take care of Peeti, a one-of-a-kind virtual pet for iPhone and Apple Watch.">
+<meta name="twitter:image" content="https://peeti.app/og.png">
 <meta name="theme-color" content="#1a144d">
 <link rel="canonical" href="https://peeti.app/">
 <link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=20261201s">
+<link rel="stylesheet" href="/style.css?v=20261201t">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://peeti.app/#website",
+      "url": "https://peeti.app/",
+      "name": "Peeti",
+      "description": "Pomodoro focus timer and virtual pet for iPhone and Apple Watch.",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://peeti.app/#timer",
+      "name": "Peeti Pomodoro Focus Timer",
+      "url": "https://peeti.app/",
+      "description": "A free pomodoro focus timer that runs in your browser: 25 minutes of Focus, 5 minutes of Relax, with a streak counter saved on your device.",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://peeti.app/#app",
+      "name": "Peeti: Your Pomodoro Pet",
+      "url": "https://peeti.app/",
+      "description": "A virtual pet for iPhone and Apple Watch. Work in 25-minute focus sessions, then feed, clean, love and rest your pet. It grows into a one-of-a-kind character over 30 days.",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "iOS 17 or later, watchOS",
+      "image": "https://peeti.app/icon-128.png",
+      "author": { "@type": "Person", "name": "Gianmarco Pastore" }
+    }
+  ]
+}
+</script>
 </head>
 <body data-theme="space">
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -210,7 +256,7 @@
 
 </div>
 
-<script src="/peeti.js?v=20261201s"></script>
-<script src="/windows.js?v=20261201s"></script>
+<script src="/peeti.js?v=20261201t"></script>
+<script src="/windows.js?v=20261201t"></script>
 </body>
 </html>

@@ -1,0 +1,23 @@
+# Peeti
+
+> Peeti is a pomodoro focus timer with a virtual pet. The iPhone and Apple Watch app lets you work in 25-minute focus sessions, then feed, clean, love and rest a doodle pet that grows into a one-of-a-kind character over 30 days. The website also has a free pomodoro focus timer that runs in your browser. No account, no ads, no tracking.
+
+Peeti is made by Gianmarco Pastore in Los Angeles, California. The app is for iPhone (iOS 17 and later) with an Apple Watch companion, and is free to download. The App Store link is not live yet; this file will be updated when it is.
+
+## Pages
+
+- [Home and free web focus timer](https://peeti.app/): The pomodoro timer (Focus 25 minutes, Relax 5 minutes) with a streak counter saved in your browser, a live demo of the pet, and an explanation of needs, HP and skills.
+- [Support](https://peeti.app/support/): Help and contact for the app.
+- [Privacy policy](https://peeti.app/privacy/): Peeti needs no account, shows no ads and does not track you. Pet data stays on your device.
+
+## How Peeti works
+
+- Four needs: Food, Clean, Love and Energy. Care actions are Feed (+30 Food), Clean (+40 Clean), Nurture (+30 Love) and Chill (+40 Energy). A need at 90 or higher cannot be cared for.
+- Needs drain with real time: about 6 an hour for Food and Clean, 5 for Love and 3 for Energy.
+- HP rises by 3 per care. It falls by 4 an hour while any need is below 20, and regrows slowly while the average of the needs is above 60. At 0 HP the pet takes a nap; nothing is lost.
+- Five skills to train: Intelligence (Read), Endurance (Lift), Self Care (Wash), Charisma (Flip) and Agility (Juggle).
+- Every pet name draws a different pet, and the same name always draws the same one.
+
+## Optional
+
+- [Sitemap](https://peeti.app/sitemap.xml)

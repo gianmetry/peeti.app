@@ -94,4 +94,59 @@ document.querySelectorAll('[data-win]').forEach(function (el) {
   el.addEventListener('click', go);
   el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
 });
+
+/* Display Properties style pop-up for changing the page background. */
+var THEMES = [
+  ['space', 'Deep Space', 'linear-gradient(180deg,#03030a,#101040)'],
+  ['ocean', 'Under The Sea', 'linear-gradient(180deg,#38b6e8,#0a3a78 70%,#06214a)'],
+  ['lava', 'Lava Land', 'linear-gradient(180deg,#7a0f0f,#e8541a 60%,#2a0a0a)'],
+  ['cave', 'Crystal Cave', 'linear-gradient(180deg,#2a1450,#6a3fb0 55%,#18a89a)'],
+  ['rainbow', 'Rainbow Sky', 'linear-gradient(180deg,#5b4a8a,#e8708a 45%,#ffb050 75%,#ffe08a)']
+];
+function openBg() {
+  if (win) { win.remove(); win = null; showChip(false); }
+  lastFocus = document.getElementById('bgBtn');
+  var P = window.__peeti, sel = P ? P.getTheme() : 'space';
+  win = document.createElement('div');
+  win.className = 'w-win bgwin';
+  win.setAttribute('role', 'dialog');
+  win.setAttribute('aria-label', 'Change background');
+  win.dataset.k = 'bg';
+  win.innerHTML =
+    '<div class="w-bar"><span class="w-title">Display Properties</span><span class="w-btns">' +
+    '<button class="w-b w-min" aria-label="Minimize">V</button>' +
+    '<button class="w-b w-max" aria-label="Full screen">\u25A1</button>' +
+    '<button class="w-b w-close" aria-label="Close">X</button></span></div>' +
+    '<div class="xp-tabs" aria-hidden="true"><span class="on">Background</span><span>Screen Saver</span><span>Appearance</span></div>' +
+    '<div class="xp-body">' +
+    '<div class="xp-mon"><div class="xp-screen" id="xpPrev"></div><div class="xp-stand"></div></div>' +
+    '<p class="xp-lbl">Background:</p>' +
+    '<div class="xp-list" role="listbox" aria-label="Backgrounds"></div>' +
+    '<div class="xp-btns"><button class="xp-b" id="xpOk">OK</button><button class="xp-b" id="xpCancel">Cancel</button><button class="xp-b" id="xpApply">Apply</button></div>' +
+    '</div>';
+  document.body.appendChild(win);
+  var list = win.querySelector('.xp-list'), prev = win.querySelector('#xpPrev');
+  function paint() {
+    var t = THEMES.filter(function (x) { return x[0] === sel; })[0];
+    prev.style.background = t[2];
+    list.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.t === sel)); });
+  }
+  THEMES.forEach(function (t) {
+    var b = document.createElement('button');
+    b.setAttribute('role', 'option'); b.dataset.t = t[0]; b.textContent = t[1];
+    b.addEventListener('click', function () { sel = t[0]; paint(); });
+    b.addEventListener('dblclick', function () { if (P) P.setTheme(sel); closeWin(); });
+    list.appendChild(b);
+  });
+  paint();
+  win.querySelector('.w-close').addEventListener('click', closeWin);
+  win.querySelector('#xpCancel').addEventListener('click', closeWin);
+  win.querySelector('#xpApply').addEventListener('click', function () { if (P) P.setTheme(sel); });
+  win.querySelector('#xpOk').addEventListener('click', function () { if (P) P.setTheme(sel); closeWin(); });
+  win.querySelector('.w-min').addEventListener('click', function () { win.hidden = true; showChip(true); });
+  win.querySelector('.w-max').addEventListener('click', function () { win.classList.toggle('full'); });
+  win.querySelector('.xp-list button[aria-selected="true"]').focus();
+}
+var bgBtn = document.getElementById('bgBtn');
+if (bgBtn) bgBtn.addEventListener('click', openBg);
 })();

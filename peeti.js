@@ -703,9 +703,10 @@ const COLORS = [['Aqua', C.aqua], ['Purple', C.purple], ['Red', C.red], ['Pink',
 
 const pet = { name: 'Peeti', color: C.aqua, age: 7 };
 const deskCanvas = $('#deskPet');
-let deskDims = fit(deskCanvas);
+const tvCanvas = $('#tvPet');
+let deskDims = fit(deskCanvas), tvDims = fit(tvCanvas);
 
-function refit() { deskDims = fit(deskCanvas); dirty = true; }
+function refit() { deskDims = fit(deskCanvas); tvDims = fit(tvCanvas); dirty = true; }
 
 const swatchEl = $('#swatches');
 COLORS.forEach(([label, col]) => {
@@ -802,6 +803,10 @@ function renderTimer() {
   el.clock.classList.toggle('relax', tm.mode === 'relax');
   el.fill.style.width = `${clamp((1 - tm.left / total) * 100, 0, 100)}%`;
   el.tv.classList.toggle('relax', tm.mode === 'relax');
+  el.tv.classList.toggle('running', tm.running);
+  $('#tvName').textContent = name.toUpperCase().slice(0, 14);
+  $('#tvDay').textContent = pet.age >= 30 ? 'GRADUATE' : `DAY ${pet.age}`;
+  $('#tvHint').innerHTML = tm.mode === 'focus' ? 'FLIP SWITCH TO RELAX &#9660;' : 'FLIP SWITCH TO FOCUS &#9650;';
   el.modeLbl.textContent = tm.mode === 'focus' ? 'FOCUS' : 'RELAX';
   el.startLbl.textContent = tm.left < total && !tm.running ? 'RESUME' : 'START';
   el.start.disabled = tm.running;
@@ -923,6 +928,25 @@ if (APP_STORE_URL) {
   a.innerHTML = '<small>Download on the</small><b>App Store</b>';
 }
 
+/* ---------- TV extras: static noise, wall clock, date ---------- */
+
+const noiseCv = $('#noise');
+const noiseCtx = noiseCv.getContext('2d');
+let noiseImg = null, lastNoise = 0;
+function drawNoise() {
+  if (!noiseImg) noiseImg = noiseCtx.createImageData(noiseCv.width, noiseCv.height);
+  const d = noiseImg.data;
+  for (let i = 0; i < d.length; i += 4) { const v = Math.random() < 0.5 ? 0 : 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = Math.random() * 160; }
+  noiseCtx.putImageData(noiseImg, 0, 0);
+}
+function tvWall() {
+  const n = new Date();
+  $('#tvTime').textContent = n.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: false }).replace(/^(\d):/, '0$1:');
+  $('#tvDate').textContent = n.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase();
+}
+tvWall();
+setInterval(tvWall, 5000);
+
 /* ---------- Main loop ---------- */
 
 function frame(ts) {
@@ -931,13 +955,16 @@ function frame(ts) {
     frame.lastTick = tick;
     dirty = false;
     const relaxing = tm.mode === 'relax';
-    paintPet(deskCanvas, deskDims, relaxing ? {
+    const petOpts = relaxing ? {
       name: displayName(), mood: 'sleepy', color: pet.color, tick, still: reduce, napping: true, zzz: tm.running, ageDays: pet.age,
     } : {
       name: displayName(), mood: tm.running ? 'okay' : 'happy', color: pet.color, tick, still: reduce,
       action: tm.running ? 'read' : null, desk: true, steam: tm.running, ageDays: pet.age,
-    });
+    };
+    paintPet(deskCanvas, deskDims, petOpts);
+    paintPet(tvCanvas, tvDims, petOpts);
   }
+  if (!reduce && ts - lastNoise > 200) { lastNoise = ts; drawNoise(); }
   if (!reduce && ts - lastBg > 1000 / Backgrounds[theme].fps) {
     lastBg = ts;
     paintBackground(ts / 1000);
@@ -952,5 +979,5 @@ refit();
 requestAnimationFrame(frame);
 
 // Handy for testing the timer without waiting 25 minutes: peeti.app/?focus=5&relax=3
-window.__peeti = { tm, DUR, stats: () => stats(), recordSession };
+window.__peeti = { setTheme, getTheme: () => theme, tm, DUR, stats: () => stats(), recordSession };
 })();

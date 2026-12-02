@@ -39,15 +39,8 @@
 
   <section class="hero">
     <div class="folder">
-      <div class="themes bgtabs" role="group" aria-label="Page background">
-        <button class="bgtab t1" data-theme="space" aria-pressed="true"><span class="long">Deep Space</span><span class="short">Space</span></button>
-        <button class="bgtab t2" data-theme="ocean" aria-pressed="false"><span class="long">Under The Sea</span><span class="short">Sea</span></button>
-        <button class="bgtab t3" data-theme="lava" aria-pressed="false"><span class="long">Lava Land</span><span class="short">Lava</span></button>
-        <button class="bgtab t4" data-theme="cave" aria-pressed="false"><span class="long">Crystal Cave</span><span class="short">Cave</span></button>
-        <button class="bgtab t5" data-theme="rainbow" aria-pressed="false"><span class="long">Rainbow Sky</span><span class="short">Sky</span></button>
-      </div>
       <div class="mod sky demo" id="demo">
-        <h2>Free Focus Timer</h2>
+        <div class="demohead"><h2>Free Focus Timer</h2><button class="pill bgbtn" id="bgBtn" aria-haspopup="dialog">Change Background&hellip;</button></div>
         <p>One switch, one TV, one remote. Flip to <b>Focus</b> for 25 minutes or <b>Relax</b> for 5. Free to use as often as you like, and it keeps your streak right in this browser.</p>
 
         <div class="deck">
@@ -65,15 +58,31 @@
           <div class="tv" id="tv">
             <div class="ants" aria-hidden="true"><i></i><i></i></div>
             <div class="tvbody">
+              <div class="tvtop" aria-hidden="true">
+                <span class="pwr"><i class="plight"></i><b class="etch">POWER</b></span>
+                <span class="cwin" id="tvTime">12:00</span>
+              </div>
+              <div class="tvtitle etch" aria-hidden="true">PEETI CAM</div>
               <div class="screen">
                 <div class="scr-inner">
                   <small id="modeLabel">FOCUS</small>
                   <div class="clock" id="clock" role="timer" aria-live="off">25:00</div>
                   <div class="tvbar" aria-hidden="true"><i id="tvfill"></i></div>
                 </div>
+                <canvas class="tvpet" id="tvPet" width="120" height="120" aria-hidden="true"></canvas>
+                <div class="osd top" aria-hidden="true"><span id="tvName">PEETI</span><span id="tvDay">DAY 7</span></div>
+                <div class="osd bot" aria-hidden="true"><span class="rec"><i></i>REC</span><span id="tvDate">DEC 1</span></div>
+                <canvas class="noise" id="noise" width="64" height="48" aria-hidden="true"></canvas>
+                <div class="track" aria-hidden="true"></div>
                 <div class="crt" aria-hidden="true"></div>
               </div>
-              <div class="tvfoot" aria-hidden="true"><i class="knob"></i><i class="knob"></i><span class="grille"></span><i class="led"></i></div>
+              <div class="chin">
+                <button class="key k1" data-win="food" title="About Food">FEED</button>
+                <button class="key k2" data-win="clean" title="About Clean">CLEAN</button>
+                <button class="key k3" data-win="love" title="About Love">LOVE</button>
+                <button class="key k4" data-win="energy" title="About Energy">CHILL</button>
+              </div>
+              <div class="tvhint etch" id="tvHint" aria-hidden="true">FLIP SWITCH TO RELAX &#9660;</div>
             </div>
           </div>
 

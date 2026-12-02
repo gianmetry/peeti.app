@@ -24,7 +24,7 @@
 <link rel="canonical" href="https://peeti.app/">
 <link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=20261202e">
+<link rel="stylesheet" href="/style.css?v=20261202f">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -65,7 +65,7 @@
           "name": "How does the free Peeti focus timer work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Flip the switch on the TV to Focus for a 25 minute countdown or to Relax for a 5 minute break, then press Start. You can stop or reset at any time. The countdown also shows in your browser tab title, so you can keep working in other tabs, and a soft chime plays when the session ends. Press the SOUND button on the TV to mute it."
+            "text": "Flip the switch on the TV to Focus for a 25 minute countdown or to Relax for a 5 minute break, then press Start. You can stop or reset at any time. The countdown also shows in your browser tab title, so you can keep working in other tabs, and a soft chime plays when the session ends. Press the MUTE button on the TV to mute it."
           }
         },
         {
@@ -167,7 +167,6 @@
                   <span class="pwr" aria-hidden="true"><i class="plight"></i><b class="etch">POWER</b></span>
                   <div class="tvtitle etch" aria-hidden="true">PEETI TIMER</div>
                 </div>
-                <button class="mutebtn" id="muteBtn" aria-pressed="false" aria-label="Sound is on. Press to mute sound and notifications."><i class="mled" aria-hidden="true"></i><b class="etch" id="muteLbl">SOUND</b></button>
               </div>
               <div class="bezel">
               <div class="screen">
@@ -198,6 +197,7 @@
                 <button class="rb start" id="startBtn"><span class="g">&#9654;&#xFE0E;</span><small id="startLbl">START</small></button>
                 <button class="rb stop" id="stopBtn" disabled><span class="g">&#9632;</span><small>STOP</small></button>
                 <button class="rb reset" id="resetBtn"><span class="g">&#8634;</span><small>RESET</small></button>
+                <button class="rb mute" id="muteBtn" aria-pressed="false" aria-label="Sound is on. Press to mute sound and notifications."><span class="g"><svg class="spk" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="slash" d="M4 4l16 16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><small id="muteLbl">MUTE</small></button>
               </div>
               </div>
               <div class="statpanel" role="group" aria-label="Your focus stats">
@@ -318,7 +318,7 @@
     <p class="lead">Quick answers about the Pomodoro Technique, the free focus timer and the Peeti app.</p>
     <div class="faqlist">
       <details class="faq"><summary>What is the Pomodoro Technique?</summary><p>The Pomodoro Technique is a time-management method created by Francesco Cirillo in the late 1980s. You work in a focused block, traditionally 25 minutes, then take a short break of about 5 minutes. After four rounds you take a longer break. The timer is named after the tomato-shaped kitchen timer Cirillo used as a student (pomodoro is Italian for tomato).</p></details>
-      <details class="faq"><summary>How does the free Peeti focus timer work?</summary><p>Flip the switch on the TV to Focus for a 25 minute countdown or to Relax for a 5 minute break, then press Start. You can stop or reset at any time. The countdown also shows in your browser tab title, so you can keep working in other tabs, and a soft chime plays when the session ends. Press the SOUND button on the TV to mute it.</p></details>
+      <details class="faq"><summary>How does the free Peeti focus timer work?</summary><p>Flip the switch on the TV to Focus for a 25 minute countdown or to Relax for a 5 minute break, then press Start. You can stop or reset at any time. The countdown also shows in your browser tab title, so you can keep working in other tabs, and a soft chime plays when the session ends. Press the MUTE button on the TV to mute it.</p></details>
       <details class="faq"><summary>Do I need an account to use the timer?</summary><p>No. There is no sign-up and no login. Your sessions, streak and chosen background are saved in your own browser (local storage) and are never sent to us. If you clear your browser data, your streak starts over.</p></details>
       <details class="faq"><summary>What is the Peeti app?</summary><p>Peeti: Your Pomodoro Pet is a virtual pet for iPhone and Apple Watch. You work in 25 minute focus sessions, then feed, clean, love and rest your pet. Every pet name draws a different doodle pet, and your Peeti grows over 30 days into a one-of-a-kind character that graduates in a tiny cap.</p></details>
       <details class="faq"><summary>How do I keep my Peeti happy?</summary><p>Your Peeti has four needs: Food, Clean, Love and Energy. Each one slowly drains in real time and you fill it with a care: Feed, Clean, Nurture or Chill. Care raises HP, neglect drains it, and if HP reaches zero your pet just takes a nap. Nothing is lost.</p></details>
@@ -345,7 +345,7 @@
 
 </div>
 
-<script src="/peeti.js?v=20261202e"></script>
-<script src="/windows.js?v=20261202e"></script>
+<script src="/peeti.js?v=20261202f"></script>
+<script src="/windows.js?v=20261202f"></script>
 </body>
 </html>

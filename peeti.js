@@ -864,7 +864,7 @@ function renderTimer() {
   el.tv.classList.toggle('relax', tm.mode === 'relax');
   el.tv.classList.toggle('running', tm.running);
   $('#tvName').textContent = tm.mode === 'focus' ? `SESSION ${stats().today + 1}` : 'BREAK';
-  $('#tvDay').textContent = `${Math.round(total / 60)} MIN`;
+  $('#tvDay').textContent = performance.now() < osdUntil ? osdMsg : `${Math.round(total / 60)} MIN`;
   $('#tvHint').innerHTML = tm.mode === 'focus' ? 'FLIP SWITCH TO RELAX &#9660;' : 'FLIP SWITCH TO FOCUS &#9650;';
   el.modeLbl.textContent = tm.mode === 'focus' ? 'FOCUS' : 'RELAX';
   el.startLbl.textContent = tm.left < total && !tm.running ? 'RESUME' : 'START';
@@ -1002,17 +1002,21 @@ document.querySelectorAll('.key[data-care]').forEach((b) => {
   });
 });
 
+let osdUntil = 0, osdMsg = '';
 function renderMute() {
   const b = $('#muteBtn');
   b.classList.toggle('muted', !snd.checked);
   b.setAttribute('aria-pressed', String(!snd.checked));
   b.setAttribute('aria-label', snd.checked ? 'Sound is on. Press to mute sound and notifications.' : 'Muted. Press to turn sound and notifications back on.');
-  $('#muteLbl').textContent = snd.checked ? 'SOUND' : 'MUTED';
+  $('#muteLbl').textContent = snd.checked ? 'MUTE' : 'UNMUTE';
 }
 $('#muteBtn').addEventListener('click', () => {
   snd.checked = !snd.checked;
   try { localStorage.setItem('peetiMuted', snd.checked ? '0' : '1'); } catch (e) { /* ignore */ }
   renderMute();
+  osdMsg = snd.checked ? 'SOUND ON' : 'MUTED'; osdUntil = performance.now() + 1600;
+  $('#tvDay').textContent = osdMsg;
+  setTimeout(() => renderTimer(), 1650);
   if (snd.checked) { ensureAudio(); switchClick(); }
 });
 renderMute();

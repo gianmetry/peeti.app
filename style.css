@@ -717,3 +717,8 @@ body.plain {
 .lswitch[aria-checked="false"] .lbl.up { color: #62ff7d; text-shadow: 0 0 6px rgba(98,255,125,.7); }
 .lswitch[aria-checked="true"] .lbl.dn { color: #6fc0ff; text-shadow: 0 0 6px rgba(111,192,255,.7); }
 @media (max-width: 380px) { .lbl { font-size: .72rem; } .plate { padding: 6px 12px; gap: 10px; } }
+
+/* The hidden attribute must win over .pill's display. */
+[hidden] { display: none !important; }
+.opts { justify-content: center; gap: 10px 16px; }
+.opts .small { margin: 0; }

@@ -999,8 +999,8 @@ document.querySelectorAll('.key[data-care]').forEach((b) => {
 
 function refreshNote() {
   if (!('Notification' in window)) { el.notify.hidden = true; return; }
-  if (Notification.permission === 'granted') { el.notify.hidden = true; el.note.textContent = 'Alerts are on: Peeti will tap you when a session ends.'; }
-  else if (Notification.permission === 'denied') { el.notify.hidden = true; el.note.textContent = 'Alerts are blocked in your browser settings, so you will only hear the chime.'; }
+  if (Notification.permission === 'granted') { el.notify.hidden = true; el.note.textContent = '\uD83D\uDD14 Notifications on: you will get a pop-up when a session ends.'; }
+  else if (Notification.permission === 'denied') { el.notify.hidden = true; el.note.textContent = 'Notifications are blocked in your browser settings, so you will only hear the chime.'; }
 }
 if ('Notification' in window) {
   el.notify.addEventListener('click', () => { Notification.requestPermission().then(refreshNote); });

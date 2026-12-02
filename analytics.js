@@ -1,7 +1,6 @@
 /* Peeti web analytics: Google Analytics 4, opt-in only.
  *
- * Google loads ONLY after the visitor presses "Yes, count me". Global Privacy Control and Do Not Track
- * are respected. No names, pet names or other typed text are ever sent.
+ * Google loads ONLY after the visitor presses "Yes, count me". Global Privacy Control is respected. No names, pet names or other typed text are ever sent.
  * Set GA_ID (direct) or GTM_ID (Tag Manager, with a Google tag inside it), not both.
  * Leave both empty to keep analytics fully off: no banner, no requests.
  */
@@ -15,7 +14,7 @@
 
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) { /* ignore */ } }
-  var optOut = (navigator.globalPrivacyControl === true) || navigator.doNotTrack === '1' || window.doNotTrack === '1';
+  var optOut = navigator.globalPrivacyControl === true; // Do Not Track is retired; visitors still get the opt-in banner
 
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }

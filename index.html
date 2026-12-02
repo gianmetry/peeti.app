@@ -119,12 +119,12 @@
     <h3>The four needs</h3>
     <p>Each need is a bar from 0 to 100 that slowly drains in real time, even while you are away. Tap a care to fill it up.</p>
     <div class="needs">
-      <div class="need" style="--c:var(--orange)"><b>Food</b><span class="meter"><i style="width:85%"></i></span><p><em>Feed</em> adds 30. Drains about 6 an hour.</p></div>
-      <div class="need" style="--c:var(--aqua)"><b>Clean</b><span class="meter"><i style="width:70%"></i></span><p><em>Clean</em> adds 40. Drains about 6 an hour.</p></div>
-      <div class="need" style="--c:var(--pink)"><b>Love</b><span class="meter"><i style="width:90%"></i></span><p><em>Nurture</em> adds 30. Drains about 5 an hour.</p></div>
-      <div class="need" style="--c:var(--purple)"><b>Energy</b><span class="meter"><i style="width:60%"></i></span><p><em>Chill</em> adds 40. Drains about 3 an hour.</p></div>
+      <div class="need" data-win="food" role="button" tabindex="0" style="--c:var(--orange)"><b>Food</b><span class="meter"><i style="width:85%"></i></span><p><em>Feed</em> adds 30. Drains about 6 an hour.</p></div>
+      <div class="need" data-win="clean" role="button" tabindex="0" style="--c:var(--aqua)"><b>Clean</b><span class="meter"><i style="width:70%"></i></span><p><em>Clean</em> adds 40. Drains about 6 an hour.</p></div>
+      <div class="need" data-win="love" role="button" tabindex="0" style="--c:var(--pink)"><b>Love</b><span class="meter"><i style="width:90%"></i></span><p><em>Nurture</em> adds 30. Drains about 5 an hour.</p></div>
+      <div class="need" data-win="energy" role="button" tabindex="0" style="--c:var(--purple)"><b>Energy</b><span class="meter"><i style="width:60%"></i></span><p><em>Chill</em> adds 40. Drains about 3 an hour.</p></div>
     </div>
-    <p class="small">A need at 90 or higher is already full, so it can not be cared for until it drops a little.</p>
+    <p class="small">Tap any need, HP card or skill to open it in a pop-up window. A need at 90 or higher is already full, so it can not be cared for until it drops a little.</p>
 
     <h3 style="margin-top:20px">HP: how your Peeti is really doing</h3>
     <div class="grid hp">
@@ -138,11 +138,11 @@
     <h3 style="margin-top:20px">Five skills to practice</h3>
     <p>Practice a skill once per round. Training earns XP, costs a little Energy and Food, adds a bit of Love, and earns less XP if your pet is dirty. Your Peeti takes on the color of its strongest skill.</p>
     <div class="skillgrid">
-      <div class="skill" style="--c:#f22633"><b>Intelligence</b><em>Brainiac &middot; Read</em><p>Reading up makes your Peeti smarter and better at brain games.</p></div>
-      <div class="skill" style="--c:#ff8c1a"><b>Endurance</b><em>Marathoner &middot; Lift</em><p>Each care gives your pet more HP.</p></div>
-      <div class="skill" style="--c:#33ccf2"><b>Self Care</b><em>Sparkler &middot; Wash</em><p>Clean drains slower and there are fewer nightmares.</p></div>
-      <div class="skill" style="--c:#ff6bb3"><b>Charisma</b><em>Charmer &middot; Flip</em><p>HP comes back faster when your pet is happy.</p></div>
-      <div class="skill" style="--c:#8040e6"><b>Agility</b><em>Acrobat &middot; Juggle</em><p>Makes nightmare fights easier to win.</p></div>
+      <div class="skill" data-win="smarts" role="button" tabindex="0" style="--c:#f22633"><b>Intelligence</b><em>Brainiac &middot; Read</em><p>Reading up makes your Peeti smarter and better at brain games.</p></div>
+      <div class="skill" data-win="brawn" role="button" tabindex="0" style="--c:#ff8c1a"><b>Endurance</b><em>Marathoner &middot; Lift</em><p>Each care gives your pet more HP.</p></div>
+      <div class="skill" data-win="selfcare" role="button" tabindex="0" style="--c:#33ccf2"><b>Self Care</b><em>Sparkler &middot; Wash</em><p>Clean drains slower and there are fewer nightmares.</p></div>
+      <div class="skill" data-win="charm" role="button" tabindex="0" style="--c:#ff6bb3"><b>Charisma</b><em>Charmer &middot; Flip</em><p>HP comes back faster when your pet is happy.</p></div>
+      <div class="skill" data-win="tricks" role="button" tabindex="0" style="--c:#8040e6"><b>Agility</b><em>Acrobat &middot; Juggle</em><p>Makes nightmare fights easier to win.</p></div>
     </div>
     <p class="small" style="margin-top:12px">At day 30 your Peeti graduates in a tiny cap. Slide the age meter in the demo above to see it grow up.</p>
   </section>
@@ -190,5 +190,6 @@
 </div>
 
 <script src="/peeti.js"></script>
+<script src="/windows.js"></script>
 </body>
 </html>

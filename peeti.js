@@ -858,8 +858,8 @@ function renderTimer() {
   el.fill.style.width = `${clamp((1 - tm.left / total) * 100, 0, 100)}%`;
   el.tv.classList.toggle('relax', tm.mode === 'relax');
   el.tv.classList.toggle('running', tm.running);
-  $('#tvName').textContent = name.toUpperCase().slice(0, 14);
-  $('#tvDay').textContent = pet.age >= 30 ? 'GRADUATE' : `DAY ${pet.age}`;
+  $('#tvName').textContent = tm.mode === 'focus' ? `SESSION ${stats().today + 1}` : 'BREAK';
+  $('#tvDay').textContent = `${Math.round(total / 60)} MIN`;
   $('#tvHint').innerHTML = tm.mode === 'focus' ? 'FLIP SWITCH TO RELAX &#9660;' : 'FLIP SWITCH TO FOCUS &#9650;';
   el.modeLbl.textContent = tm.mode === 'focus' ? 'FOCUS' : 'RELAX';
   el.startLbl.textContent = tm.left < total && !tm.running ? 'RESUME' : 'START';

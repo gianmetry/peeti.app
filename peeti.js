@@ -769,8 +769,7 @@ function recordSession() {
 }
 
 const el = {
-  clock: $('#clock'), arc: $('#arcfill'), modeLbl: $('#modeLabel'), start: $('#startBtn'), reset: $('#resetBtn'), skip: $('#skipBtn'),
-  tabF: $('#tabFocus'), tabR: $('#tabRelax'), today: $('#statToday'), streak: $('#statStreak'), total: $('#statTotal'),
+  clock: $('#clock'), fill: $('#tvfill'), tv: $('#tv'), modeLbl: $('#modeLabel'), start: $('#startBtn'), startLbl: $('#startLbl'), stop: $('#stopBtn'), reset: $('#resetBtn'), sw: $('#modeSwitch'), today: $('#statToday'), streak: $('#statStreak'), total: $('#statTotal'),
   sound: $('#optSound'), notify: $('#notifyBtn'), note: $('#notifyNote'), deskStatus: $('#deskStatus'),
 };
 
@@ -801,12 +800,14 @@ function renderTimer() {
   const total = DUR[tm.mode];
   el.clock.textContent = fmt(tm.left);
   el.clock.classList.toggle('relax', tm.mode === 'relax');
-  el.arc.style.strokeDasharray = `${clamp((1 - tm.left / total) * 100, 0, 100)} 100`;
-  el.arc.classList.toggle('relax', tm.mode === 'relax');
+  el.fill.style.width = `${clamp((1 - tm.left / total) * 100, 0, 100)}%`;
+  el.tv.classList.toggle('relax', tm.mode === 'relax');
   el.modeLbl.textContent = tm.mode === 'focus' ? 'FOCUS' : 'RELAX';
-  el.start.textContent = tm.running ? 'Pause' : (tm.left < total ? 'Resume' : 'Start');
-  el.tabF.setAttribute('aria-pressed', String(tm.mode === 'focus'));
-  el.tabR.setAttribute('aria-pressed', String(tm.mode === 'relax'));
+  el.startLbl.textContent = tm.left < total && !tm.running ? 'RESUME' : 'START';
+  el.start.disabled = tm.running;
+  el.stop.disabled = !tm.running;
+  el.sw.setAttribute('aria-checked', String(tm.mode === 'relax'));
+  el.clock.setAttribute('aria-label', `${tm.mode === 'focus' ? 'Focus' : 'Relax'} timer ${fmt(tm.left)}`);
   const s = stats();
   el.today.textContent = s.today;
   el.streak.textContent = s.streak;
@@ -855,26 +856,52 @@ function tickTimer() {
 }
 setInterval(tickTimer, 250);
 
-el.start.addEventListener('click', () => {
+function ensureAudio() {
   if (!audio) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audio = null; } }
   if (audio && audio.state === 'suspended') audio.resume();
+}
+el.start.addEventListener('click', () => {
+  if (tm.running) return;
+  ensureAudio();
   // Ask for alerts the first time you press Start, so the end-of-session notification works.
-  if (!tm.running && 'Notification' in window && Notification.permission === 'default') {
+  if ('Notification' in window && Notification.permission === 'default') {
     try { Notification.requestPermission().then(() => { el.notify.hidden = Notification.permission !== 'default'; refreshNote(); }); } catch (e) { /* ignore */ }
   }
-  if (tm.running) {
-    tm.running = false;
-    tm.left = Math.max(0, Math.ceil((tm.endAt - Date.now()) / 1000));
-  } else {
-    tm.running = true;
-    tm.endAt = Date.now() + tm.left * 1000;
-  }
+  tm.running = true;
+  tm.endAt = Date.now() + tm.left * 1000;
+  renderTimer();
+});
+el.stop.addEventListener('click', () => {
+  if (!tm.running) return;
+  tm.running = false;
+  tm.left = Math.max(0, Math.ceil((tm.endAt - Date.now()) / 1000));
   renderTimer();
 });
 el.reset.addEventListener('click', () => setMode(tm.mode, false));
-el.skip.addEventListener('click', () => setMode(tm.mode === 'focus' ? 'relax' : 'focus', false));
-el.tabF.addEventListener('click', () => setMode('focus', false));
-el.tabR.addEventListener('click', () => setMode('relax', false));
+
+// The light switch: up is Focus, down is Relax. It clicks, with a little sound.
+function switchClick() {
+  if (!el.sound.checked) return;
+  ensureAudio();
+  if (!audio) return;
+  try {
+    const t = audio.currentTime;
+    [1800, 700].forEach((f, i) => {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = 'square'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t + i * 0.03);
+      g.gain.exponentialRampToValueAtTime(0.12, t + i * 0.03 + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.03 + 0.035);
+      o.connect(g).connect(audio.destination);
+      o.start(t + i * 0.03); o.stop(t + i * 0.03 + 0.05);
+    });
+  } catch (e) { /* ignore */ }
+}
+el.sw.addEventListener('click', () => {
+  setMode(tm.mode === 'focus' ? 'relax' : 'focus', false);
+  switchClick();
+  el.sw.classList.remove('clicked'); void el.sw.offsetWidth; el.sw.classList.add('clicked');
+});
 
 function refreshNote() {
   if (!('Notification' in window)) { el.notify.hidden = true; return; }

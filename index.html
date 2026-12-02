@@ -47,64 +47,78 @@
         <button class="bgtab t5" data-theme="rainbow" aria-pressed="false"><span class="long">Rainbow Sky</span><span class="short">Sky</span></button>
       </div>
       <div class="mod sky demo" id="demo">
-      <h2>Try it: free Focus timer</h2>
-      <p>25 minutes of focus, then a 5 minute rest. Your Peeti works at its desk while you do, then takes a nap. It keeps your streak right in this browser, and it is free to use as often as you like.</p>
+        <h2>Free Focus Timer</h2>
+        <p>One switch, one TV, one remote. Flip to <b>Focus</b> for 25 minutes or <b>Relax</b> for 5. Free to use as often as you like, and it keeps your streak right in this browser.</p>
 
-      <div class="tabs" role="group" aria-label="Timer mode">
-        <button class="pill" id="tabFocus" aria-pressed="true">Focus</button>
-        <button class="pill" id="tabRelax" aria-pressed="false">Relax</button>
-      </div>
-      <div class="row btns">
-        <button class="pill" id="startBtn">Start</button>
-        <button class="pill pinkbtn" id="resetBtn">Reset</button>
-        <button class="pill aquabtn" id="skipBtn">Skip</button>
-      </div>
+        <div class="deck">
+          <div class="swcol">
+            <button class="lswitch" id="modeSwitch" role="switch" aria-checked="false" aria-label="Timer mode switch. Up is Focus, down is Relax.">
+              <span class="plate">
+                <span class="lbl up">FOCUS</span>
+                <span class="slot"><span class="rocker"></span></span>
+                <span class="lbl dn">RELAX</span>
+                <i class="screw s1"></i><i class="screw s2"></i>
+              </span>
+            </button>
+          </div>
 
-      <div class="arch" role="timer" aria-live="off">
-        <svg viewBox="0 0 320 175" aria-hidden="true" focusable="false">
-          <defs>
-            <pattern id="stripe" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <rect width="14" height="14" fill="#ff6bb3"/><rect width="7" height="14" fill="#ff9ccb"/>
-            </pattern>
-            <pattern id="stripe2" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <rect width="14" height="14" fill="#33ccf2"/><rect width="7" height="14" fill="#8fe3f8"/>
-            </pattern>
-          </defs>
-          <path d="M 25 165 A 135 135 0 0 1 295 165" fill="none" stroke="#1a144d" stroke-width="36"/>
-          <path d="M 25 165 A 135 135 0 0 1 295 165" fill="none" stroke="#fff" stroke-width="28"/>
-          <path id="arcfill" d="M 25 165 A 135 135 0 0 1 295 165" fill="none" stroke="url(#stripe)" stroke-width="28" pathLength="100" stroke-dasharray="0 100"/>
-        </svg>
-        <div class="archtext"><small id="modeLabel">FOCUS</small><div class="clock" id="clock">25:00</div></div>
-      </div>
+          <div class="tv" id="tv">
+            <div class="ants" aria-hidden="true"><i></i><i></i></div>
+            <div class="tvbody">
+              <div class="screen">
+                <div class="scr-inner">
+                  <small id="modeLabel">FOCUS</small>
+                  <div class="clock" id="clock" role="timer" aria-live="off">25:00</div>
+                  <div class="tvbar" aria-hidden="true"><i id="tvfill"></i></div>
+                </div>
+                <div class="crt" aria-hidden="true"></div>
+              </div>
+              <div class="tvfoot" aria-hidden="true"><i class="knob"></i><i class="knob"></i><span class="grille"></span><i class="led"></i></div>
+            </div>
+          </div>
 
-      <div class="stage"><canvas id="deskPet" width="280" height="280" aria-label="Your animated Peeti, drawn from its name"></canvas></div>
-      <div class="status" id="deskStatus" aria-live="polite"></div>
+          <div class="remote" role="group" aria-label="Remote control">
+            <div class="ir" aria-hidden="true"></div>
+            <button class="rb start" id="startBtn"><span class="g">&#9654;&#xFE0E;</span><small id="startLbl">START</small></button>
+            <button class="rb stop" id="stopBtn" disabled><span class="g">&#9632;</span><small>STOP</small></button>
+            <button class="rb reset" id="resetBtn"><span class="g">&#8634;</span><small>RESET</small></button>
+            <div class="rgrill" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
 
-      <div class="controls">
-        <div class="row" id="swatches" role="group" aria-label="Color"><label>Color:</label></div>
-        <div class="row"><label for="age">Age:</label><input id="age" type="range" min="0" max="30" value="7"><b id="ageLabel">Day 7</b></div>
-        <div class="row"><label for="petName">Name:</label><input id="petName" type="text" value="Peeti" maxlength="14" autocomplete="off" spellcheck="false"></div>
+        <div class="stats">
+          <div class="stat"><b id="statToday">0</b><span>sessions today</span></div>
+          <div class="stat"><b id="statStreak">0</b><span>day streak</span></div>
+          <div class="stat"><b id="statTotal">0</b><span>focus minutes</span></div>
+        </div>
+        <div class="opts">
+          <label><input type="checkbox" id="optSound" checked> Chime</label>
+          <button class="pill" id="notifyBtn" style="font-size:.85rem;padding:.25em .8em">Enable alerts</button>
+          <span class="small" id="notifyNote"></span>
+        </div>
+        <p class="small" style="margin-top:10px">The countdown also shows in your tab title, so you can keep working in other tabs.</p>
       </div>
-      <p class="small" style="margin:8px 0 0">Every name draws a different Peeti, and the same name always draws the same one.</p>
-
-      <div class="stats">
-        <div class="stat"><b id="statToday">0</b><span>sessions today</span></div>
-        <div class="stat"><b id="statStreak">0</b><span>day streak</span></div>
-        <div class="stat"><b id="statTotal">0</b><span>focus minutes</span></div>
-      </div>
-      <div class="opts">
-        <label><input type="checkbox" id="optSound" checked> Chime</label>
-        <button class="pill" id="notifyBtn" style="font-size:.85rem;padding:.25em .8em">Enable alerts</button>
-        <span class="small" id="notifyNote"></span>
-      </div>
-      <p class="small" style="margin-top:10px">The countdown also shows in your tab title, so you can keep working in other tabs.</p>
     </div>
-    </div>
 
-    <div class="mod lemon intro">
+    <div class="mod lemon story">
       <h2>Focus. Then care.</h2>
       <p class="lead">Work for 25 minutes. Then feed, clean and cuddle a one-of-a-kind pet that grows up over 30 days.</p>
       <p>Peeti is a tiny doodle companion for iPhone and Apple Watch. Work in focused sessions, take care of your pet in between, and watch a character that is truly yours grow, dream and graduate.</p>
+
+      <div class="xpwin" role="group" aria-label="Animated Peeti demo">
+        <div class="w-bar"><span class="w-title">Peeti - Live Demo</span><span class="w-btns" aria-hidden="true"><span class="w-b">V</span><span class="w-b">&#9633;</span><span class="w-b">X</span></span></div>
+        <div class="xpbody">
+          <div class="stage"><canvas id="deskPet" width="280" height="280" aria-label="Your animated Peeti, drawn from its name"></canvas></div>
+          <div class="status" id="deskStatus" aria-live="polite"></div>
+          <div class="controls">
+            <div class="row" id="swatches" role="group" aria-label="Color"><label>Color:</label></div>
+            <div class="row"><label for="age">Age:</label><input id="age" type="range" min="0" max="30" value="7"><b id="ageLabel">Day 7</b></div>
+            <div class="row"><label for="petName">Name:</label><input id="petName" type="text" value="Peeti" maxlength="14" autocomplete="off" spellcheck="false"></div>
+          </div>
+          <p class="small" style="margin:8px 0 0">Your Peeti works at its desk while the timer runs and naps when you relax. Every name draws a different Peeti, and the same name always draws the same one.</p>
+        </div>
+      </div>
+
       <div class="cta"><a class="pill aquabtn" href="#care">See how Peeti works &darr;</a></div>
       <div class="rainbow-rule" style="margin-top:18px"></div>
       <p class="small" style="margin-top:12px">For iPhone (iOS 17 and up) with an Apple Watch companion. Free to download.</p>
@@ -127,10 +141,10 @@
 
     <h3 style="margin-top:20px">HP: how your Peeti is really doing</h3>
     <div class="grid hp">
-      <div class="card c1"><h3>&#10084; Care raises it</h3><p>Every care gives +3 HP. Endurance training makes that +4, then +5.</p></div>
-      <div class="card c4"><h3>&#128315; Neglect drains it</h3><p>While any need is below 20, Peeti loses 4 HP an hour.</p></div>
-      <div class="card c3"><h3>&#128154; Happiness heals</h3><p>While the average of the needs is above 60, Peeti slowly regains +1 HP an hour. Charisma makes that faster.</p></div>
-      <div class="card c6"><h3>&#128564; Zero is just a nap</h3><p>At 0 HP your pet curls up for a nap. Nothing is lost, and any care wakes it up gently.</p></div>
+      <div class="card c1" data-win="hp-care" role="button" tabindex="0"><h3>&#10084; Care raises it</h3><p>Every care gives +3 HP. Endurance training makes that +4, then +5.</p></div>
+      <div class="card c4" data-win="hp-neglect" role="button" tabindex="0"><h3>&#128315; Neglect drains it</h3><p>While any need is below 20, Peeti loses 4 HP an hour.</p></div>
+      <div class="card c3" data-win="hp-heal" role="button" tabindex="0"><h3>&#128154; Happiness heals</h3><p>While the average of the needs is above 60, Peeti slowly regains +1 HP an hour. Charisma makes that faster.</p></div>
+      <div class="card c6" data-win="hp-nap" role="button" tabindex="0"><h3>&#128564; Zero is just a nap</h3><p>At 0 HP your pet curls up for a nap. Nothing is lost, and any care wakes it up gently.</p></div>
     </div>
     <p style="margin-top:14px">Needs and HP together set the mood you see: happy, hyper, okay, sad, grumpy, sick or sleepy. Each round is two cares plus one practice, then Peeti dreams until your 25 minutes are up.</p>
 

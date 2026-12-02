@@ -628,4 +628,4 @@ body.plain {
 
 /* care keys now live in the demo window */
 .xpbody .chinlbl { margin: 8px 0 -4px; }
-.xpbody .chin { margin-top: 12px; }
+.xpbody .chin { margin-top: 12px; margin-bottom: 18px; }

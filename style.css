@@ -706,3 +706,7 @@ body.plain {
   }
   .ctlpanel::before { left: 0; } .ctlpanel::after { right: 0; }
 }
+
+/* Footer badges: one line each, same height, evenly spaced and centered. */
+.badges { justify-content: center; align-items: stretch; gap: 10px; }
+.badge { width: auto; height: auto; min-height: 30px; padding: 6px 12px; white-space: nowrap; letter-spacing: .04em; line-height: 1; }

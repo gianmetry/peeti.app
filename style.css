@@ -629,3 +629,10 @@ body.plain {
 /* care keys now live in the demo window */
 .xpbody .chinlbl { margin: 8px 0 -4px; }
 .xpbody .chin { margin-top: 12px; margin-bottom: 18px; }
+
+/* Support and Privacy header on phones: brand on top, nav pills on their own row. */
+@media (max-width: 560px) {
+  .top:has(> nav.themes) { flex-wrap: wrap; justify-content: center; row-gap: 10px; }
+  .top > nav.themes { flex: 1 0 100%; display: flex; justify-content: center; gap: 8px; margin: 0; }
+  .top > nav.themes .pill { font-size: .85rem; padding: .25em .9em; }
+}

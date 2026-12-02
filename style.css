@@ -663,3 +663,13 @@ body.plain {
   .tv:not(.running) .rb.start .g, .rb.start::before, .rb.start::after { animation: none !important; }
   .rb.start::before, .rb.start::after { display: none; }
 }
+
+/* FAQ accordion */
+.faqlist { display: grid; gap: 10px; margin-top: 12px; }
+.faq { background: #fff; border: 3px solid var(--plum); border-radius: 14px; box-shadow: 3px 3px 0 var(--plum); overflow: hidden; }
+.faq summary { cursor: pointer; list-style: none; padding: 12px 40px 12px 14px; font-weight: 900; color: var(--plum); position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 1.3rem; font-weight: 900; }
+.faq[open] summary::after { content: "\2212"; }
+.faq summary:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+.faq p { margin: 0; padding: 0 14px 14px; }

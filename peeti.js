@@ -699,29 +699,14 @@ window.addEventListener('resize', () => {
 
 /* ---------- Hero pet controls ---------- */
 
-const MOODS = [
-  ['happy', 'Happy', 'is feeling great!'], ['active', 'Hyper', 'is bursting with energy!'], ['okay', 'Okay', 'is doing ok.'],
-  ['sad', 'Sad', 'needs some attention...'], ['angry', 'Grumpy', 'is MAD about being ignored!'],
-  ['sick', 'Sick', 'is not feeling well.'], ['sleepy', 'Sleepy', 'is so sleepy... zzz'],
-];
 const COLORS = [['Aqua', C.aqua], ['Purple', C.purple], ['Red', C.red], ['Pink', C.pink], ['Orange', C.orange], ['Sky', C.skyPop], ['Lime', C.lime]];
 
-const pet = { name: 'Peeti', mood: 'happy', color: C.aqua, age: 7 };
-const heroCanvas = $('#heroPet');
+const pet = { name: 'Peeti', color: C.aqua, age: 7 };
 const deskCanvas = $('#deskPet');
-let heroDims = fit(heroCanvas), deskDims = fit(deskCanvas);
+let deskDims = fit(deskCanvas);
 
-function refit() { heroDims = fit(heroCanvas); deskDims = fit(deskCanvas); dirty = true; }
+function refit() { deskDims = fit(deskCanvas); dirty = true; }
 
-const moodsEl = $('#moods');
-MOODS.forEach(([key, label]) => {
-  const b = document.createElement('button');
-  b.className = 'pill'; b.textContent = label; b.dataset.mood = key;
-  b.setAttribute('aria-pressed', String(key === pet.mood));
-  b.style.fontSize = '.85rem'; b.style.padding = '.3em .8em';
-  b.addEventListener('click', () => { pet.mood = key; syncPetUI(); });
-  moodsEl.appendChild(b);
-});
 const swatchEl = $('#swatches');
 COLORS.forEach(([label, col]) => {
   const b = document.createElement('button');
@@ -738,10 +723,7 @@ let dirty = true;
 
 function displayName() { return pet.name.trim() || 'Peeti'; }
 function syncPetUI() {
-  moodsEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mood === pet.mood)));
   swatchEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(rgba(COLORS.find((c) => c[0] === b.dataset.color)[1]) === rgba(pet.color))));
-  const line = MOODS.find((m) => m[0] === pet.mood)[2];
-  $('#status').textContent = `${displayName()} ${line}`;
   $('#ageLabel').textContent = pet.age >= 30 ? 'Day 30: graduated!' : `Day ${pet.age}`;
   dirty = true;
 }
@@ -787,7 +769,7 @@ function recordSession() {
 }
 
 const el = {
-  clock: $('#clock'), bar: $('#barfill'), start: $('#startBtn'), reset: $('#resetBtn'), skip: $('#skipBtn'),
+  clock: $('#clock'), arc: $('#arcfill'), modeLbl: $('#modeLabel'), start: $('#startBtn'), reset: $('#resetBtn'), skip: $('#skipBtn'),
   tabF: $('#tabFocus'), tabR: $('#tabRelax'), today: $('#statToday'), streak: $('#statStreak'), total: $('#statTotal'),
   sound: $('#optSound'), notify: $('#notifyBtn'), note: $('#notifyNote'), deskStatus: $('#deskStatus'),
 };
@@ -819,7 +801,9 @@ function renderTimer() {
   const total = DUR[tm.mode];
   el.clock.textContent = fmt(tm.left);
   el.clock.classList.toggle('relax', tm.mode === 'relax');
-  el.bar.style.width = `${clamp((1 - tm.left / total) * 100, 0, 100)}%`;
+  el.arc.style.strokeDasharray = `${clamp((1 - tm.left / total) * 100, 0, 100)} 100`;
+  el.arc.classList.toggle('relax', tm.mode === 'relax');
+  el.modeLbl.textContent = tm.mode === 'focus' ? 'FOCUS' : 'RELAX';
   el.start.textContent = tm.running ? 'Pause' : (tm.left < total ? 'Resume' : 'Start');
   el.tabF.setAttribute('aria-pressed', String(tm.mode === 'focus'));
   el.tabR.setAttribute('aria-pressed', String(tm.mode === 'relax'));
@@ -919,10 +903,6 @@ function frame(ts) {
   if (tick !== frame.lastTick || dirty) {
     frame.lastTick = tick;
     dirty = false;
-    paintPet(heroCanvas, heroDims, {
-      name: displayName(), mood: pet.mood, color: pet.color, tick, still: reduce,
-      ageDays: pet.age, graduated: pet.age >= 30, napping: pet.mood === 'sleepy',
-    });
     const relaxing = tm.mode === 'relax';
     paintPet(deskCanvas, deskDims, relaxing ? {
       name: displayName(), mood: 'sleepy', color: pet.color, tick, still: reduce, napping: true, zzz: tm.running, ageDays: pet.age,

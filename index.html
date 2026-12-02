@@ -13,7 +13,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1a144d">
 <link rel="canonical" href="https://peeti.app/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body data-theme="space">
@@ -22,7 +23,13 @@
 <div class="wrap">
 
   <header class="mod top">
-    <h1 class="logo">Peeti</h1>
+    <div class="brand">
+      <img class="appicon" src="/icon-128.png" width="64" height="64" alt="Peeti app icon">
+      <div>
+        <h1 class="wordmark" aria-label="Peeti"><span aria-hidden="true">P</span><span aria-hidden="true">e</span><span aria-hidden="true">e</span><span aria-hidden="true">t</span><span aria-hidden="true">i</span></h1>
+        <p class="tagline">Your Pomodoro Pet</p>
+      </div>
+    </div>
     <div class="themes" role="group" aria-label="Page background">
       <span class="label">Background:</span>
       <button class="pill" data-theme="space" aria-pressed="true">Deep Space</button>
@@ -33,58 +40,64 @@
     </div>
   </header>
 
-  <div class="ticker" aria-hidden="true"><span>&#9733; NEW! Peeti: Your Pomodoro Pet for iPhone and Apple Watch &#9733; Focus for 25 minutes, then feed, clean and love your pet &#9733; Every name draws a different Peeti &#9733; No ads. No account. No tracking. &#9733; Try the free Focus timer below &#9733;</span></div>
+  <div class="ticker" aria-hidden="true"><span>&#9733; NEW! Peeti: Your Pomodoro Pet for iPhone and Apple Watch &#9733; Focus for 25 minutes, then feed, clean and love your pet &#9733; Every name draws a different Peeti &#9733; No ads. No account. No tracking. &#9733; Try the free Focus timer demo below &#9733;</span></div>
 
   <noscript><div class="mod lemon">This page uses a little JavaScript for the animated pet and the Focus timer. Everything else works without it.</div></noscript>
 
   <section class="hero">
-    <div class="mod lemon">
-      <h1>Your Pomodoro Pet</h1>
-      <p class="lead">Focus for 25 minutes. Then feed, clean and cuddle a one-of-a-kind pet that grows up over 30 days.</p>
+    <div class="mod lemon intro">
+      <h2>Focus. Then care.</h2>
+      <p class="lead">Work for 25 minutes. Then feed, clean and cuddle a one-of-a-kind pet that grows up over 30 days.</p>
       <p>Peeti is a tiny doodle companion for iPhone and Apple Watch. Work in focused sessions, take care of your pet in between, and watch a character that is truly yours grow, dream and graduate.</p>
       <div class="cta">
-        <a class="pill store" id="store" href="#focus" aria-disabled="true"><small>Coming soon to the</small><b>App Store</b></a>
-        <a class="pill aquabtn" href="#focus">Try the Focus timer &darr;</a>
+        <a class="pill store" id="store" href="#demo" aria-disabled="true"><small>Coming soon to the</small><b>App Store</b></a>
+        <a class="pill aquabtn" href="#demo">Try the demo &rarr;</a>
       </div>
       <div class="rainbow-rule" style="margin-top:18px"></div>
       <p class="small" style="margin-top:12px">For iPhone (iOS 17 and up) with an Apple Watch companion. Free to download.</p>
     </div>
 
-    <div class="mod sky">
-      <div class="stage"><canvas id="heroPet" width="320" height="320" aria-label="An animated Peeti drawn from the name you type"></canvas></div>
-      <div class="status" id="status" aria-live="polite"></div>
-      <div class="controls">
-        <div class="row">
-          <label for="petName">Name your Peeti:</label>
-          <input id="petName" type="text" value="Peeti" maxlength="14" autocomplete="off" spellcheck="false">
-        </div>
-        <div class="row" id="moods" role="group" aria-label="Mood"></div>
-        <div class="row" id="swatches" role="group" aria-label="Color"><label>Color:</label></div>
-        <div class="row"><label for="age">Age:</label><input id="age" type="range" min="0" max="30" value="7"><b id="ageLabel">Day 7</b></div>
-      </div>
-      <p class="small" style="margin:10px 0 0">Every name draws a different Peeti, and the same name always draws the same one. Try yours!</p>
-    </div>
-  </section>
+    <div class="mod sky demo" id="demo">
+      <h2>Try it: free Focus timer</h2>
+      <p>25 minutes of focus, then a 5 minute rest. Your Peeti works at its desk while you do, then takes a nap. It keeps your streak right in this browser, and it is free to use as often as you like.</p>
 
-  <section class="mod mint timer" id="focus">
-    <div>
-      <div class="stage"><canvas id="deskPet" width="260" height="260" aria-label="Peeti at its desk while you focus"></canvas></div>
-      <div class="status" id="deskStatus" aria-live="polite"></div>
-    </div>
-    <div>
-      <h2>Free Focus Timer</h2>
-      <p>25 minutes of focus, then a 5 minute rest. Peeti works at its desk while you do, then takes a nap. It keeps your streak right in this browser.</p>
       <div class="tabs" role="group" aria-label="Timer mode">
         <button class="pill" id="tabFocus" aria-pressed="true">Focus</button>
         <button class="pill" id="tabRelax" aria-pressed="false">Relax</button>
       </div>
-      <div class="clock" id="clock" role="timer" aria-live="off">25:00</div>
-      <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
-      <div class="row">
+      <div class="row btns">
         <button class="pill" id="startBtn">Start</button>
         <button class="pill pinkbtn" id="resetBtn">Reset</button>
         <button class="pill aquabtn" id="skipBtn">Skip</button>
       </div>
+
+      <div class="arch" role="timer" aria-live="off">
+        <svg viewBox="0 0 320 175" aria-hidden="true" focusable="false">
+          <defs>
+            <pattern id="stripe" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="14" height="14" fill="#ff6bb3"/><rect width="7" height="14" fill="#ff9ccb"/>
+            </pattern>
+            <pattern id="stripe2" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="14" height="14" fill="#33ccf2"/><rect width="7" height="14" fill="#8fe3f8"/>
+            </pattern>
+          </defs>
+          <path d="M 25 165 A 135 135 0 0 1 295 165" fill="none" stroke="#1a144d" stroke-width="36"/>
+          <path d="M 25 165 A 135 135 0 0 1 295 165" fill="none" stroke="#fff" stroke-width="28"/>
+          <path id="arcfill" d="M 25 165 A 135 135 0 0 1 295 165" fill="none" stroke="url(#stripe)" stroke-width="28" pathLength="100" stroke-dasharray="0 100"/>
+        </svg>
+        <div class="archtext"><small id="modeLabel">FOCUS</small><div class="clock" id="clock">25:00</div></div>
+      </div>
+
+      <div class="stage"><canvas id="deskPet" width="280" height="280" aria-label="Your animated Peeti, drawn from its name"></canvas></div>
+      <div class="status" id="deskStatus" aria-live="polite"></div>
+
+      <div class="controls">
+        <div class="row" id="swatches" role="group" aria-label="Color"><label>Color:</label></div>
+        <div class="row"><label for="age">Age:</label><input id="age" type="range" min="0" max="30" value="7"><b id="ageLabel">Day 7</b></div>
+        <div class="row"><label for="petName">Name:</label><input id="petName" type="text" value="Peeti" maxlength="14" autocomplete="off" spellcheck="false"></div>
+      </div>
+      <p class="small" style="margin:8px 0 0">Every name draws a different Peeti, and the same name always draws the same one.</p>
+
       <div class="stats">
         <div class="stat"><b id="statToday">0</b><span>sessions today</span></div>
         <div class="stat"><b id="statStreak">0</b><span>day streak</span></div>
@@ -95,8 +108,43 @@
         <button class="pill" id="notifyBtn" style="font-size:.85rem;padding:.25em .8em">Enable alerts</button>
         <span class="small" id="notifyNote"></span>
       </div>
-      <p class="small" style="margin-top:12px">The countdown also shows in your tab title, so you can keep working in other tabs. The app adds the real Peeti: care, dreams, levels and a leaderboard.</p>
+      <p class="small" style="margin-top:10px">The countdown also shows in your tab title, so you can keep working in other tabs.</p>
     </div>
+  </section>
+
+  <section class="mod mint" id="care">
+    <h2>Needs, HP and skills</h2>
+    <p class="lead">Your Peeti has four needs, a pile of HP and five skills to grow. Here is how it all fits together.</p>
+
+    <h3>The four needs</h3>
+    <p>Each need is a bar from 0 to 100 that slowly drains in real time, even while you are away. Tap a care to fill it up.</p>
+    <div class="needs">
+      <div class="need" style="--c:var(--orange)"><b>Food</b><span class="meter"><i style="width:85%"></i></span><p><em>Feed</em> adds 30. Drains about 6 an hour.</p></div>
+      <div class="need" style="--c:var(--aqua)"><b>Clean</b><span class="meter"><i style="width:70%"></i></span><p><em>Clean</em> adds 40. Drains about 6 an hour.</p></div>
+      <div class="need" style="--c:var(--pink)"><b>Love</b><span class="meter"><i style="width:90%"></i></span><p><em>Nurture</em> adds 30. Drains about 5 an hour.</p></div>
+      <div class="need" style="--c:var(--purple)"><b>Energy</b><span class="meter"><i style="width:60%"></i></span><p><em>Chill</em> adds 40. Drains about 3 an hour.</p></div>
+    </div>
+    <p class="small">A need at 90 or higher is already full, so it can not be cared for until it drops a little.</p>
+
+    <h3 style="margin-top:20px">HP: how your Peeti is really doing</h3>
+    <div class="grid hp">
+      <div class="card c1"><h3>&#10084; Care raises it</h3><p>Every care gives +3 HP. Endurance training makes that +4, then +5.</p></div>
+      <div class="card c4"><h3>&#128315; Neglect drains it</h3><p>While any need is below 20, Peeti loses 4 HP an hour.</p></div>
+      <div class="card c3"><h3>&#128154; Happiness heals</h3><p>While the average of the needs is above 60, Peeti slowly regains +1 HP an hour. Charisma makes that faster.</p></div>
+      <div class="card c6"><h3>&#128564; Zero is just a nap</h3><p>At 0 HP your pet curls up for a nap. Nothing is lost, and any care wakes it up gently.</p></div>
+    </div>
+    <p style="margin-top:14px">Needs and HP together set the mood you see: happy, hyper, okay, sad, grumpy, sick or sleepy. Each round is two cares plus one practice, then Peeti dreams until your 25 minutes are up.</p>
+
+    <h3 style="margin-top:20px">Five skills to practice</h3>
+    <p>Practice a skill once per round. Training earns XP, costs a little Energy and Food, adds a bit of Love, and earns less XP if your pet is dirty. Your Peeti takes on the color of its strongest skill.</p>
+    <div class="skillgrid">
+      <div class="skill" style="--c:#f22633"><b>Intelligence</b><em>Brainiac &middot; Read</em><p>Reading up makes your Peeti smarter and better at brain games.</p></div>
+      <div class="skill" style="--c:#ff8c1a"><b>Endurance</b><em>Marathoner &middot; Lift</em><p>Each care gives your pet more HP.</p></div>
+      <div class="skill" style="--c:#33ccf2"><b>Self Care</b><em>Sparkler &middot; Wash</em><p>Clean drains slower and there are fewer nightmares.</p></div>
+      <div class="skill" style="--c:#ff6bb3"><b>Charisma</b><em>Charmer &middot; Flip</em><p>HP comes back faster when your pet is happy.</p></div>
+      <div class="skill" style="--c:#8040e6"><b>Agility</b><em>Acrobat &middot; Juggle</em><p>Makes nightmare fights easier to win.</p></div>
+    </div>
+    <p class="small" style="margin-top:12px">At day 30 your Peeti graduates in a tiny cap. Slide the age meter in the demo above to see it grow up.</p>
   </section>
 
   <section class="mod">

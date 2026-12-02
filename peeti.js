@@ -822,10 +822,14 @@ function recordSession() {
   store.save(s);
 }
 
+// SOUND / MUTE button on the TV: silences chimes, clicks and notifications. Remembered in this browser.
+const snd = { checked: true };
+try { snd.checked = localStorage.getItem('peetiMuted') !== '1'; } catch (e) { /* ignore */ }
+
 let care = null; // the demo pet's current care action
 const el = {
   clock: $('#clock'), fill: $('#tvfill'), tv: $('#tv'), modeLbl: $('#modeLabel'), start: $('#startBtn'), startLbl: $('#startLbl'), stop: $('#stopBtn'), reset: $('#resetBtn'), sw: $('#modeSwitch'), today: $('#statToday'), streak: $('#statStreak'), total: $('#statTotal'),
-  sound: $('#optSound'), notify: $('#notifyBtn'), note: $('#notifyNote'), deskStatus: $('#deskStatus'),
+  sound: snd, notify: $('#notifyBtn'), note: $('#notifyNote'), deskStatus: $('#deskStatus'),
 };
 
 let audio = null;
@@ -845,6 +849,7 @@ function chime() {
   } catch (e) { /* audio not available */ }
 }
 function notify(title, body) {
+  if (!snd.checked) return;
   try { if ('Notification' in window && Notification.permission === 'granted') new Notification(title, { body }); } catch (e) { /* ignore */ }
 }
 
@@ -996,6 +1001,21 @@ document.querySelectorAll('.key[data-care]').forEach((b) => {
     dirty = true;
   });
 });
+
+function renderMute() {
+  const b = $('#muteBtn');
+  b.classList.toggle('muted', !snd.checked);
+  b.setAttribute('aria-pressed', String(!snd.checked));
+  b.setAttribute('aria-label', snd.checked ? 'Sound is on. Press to mute sound and notifications.' : 'Muted. Press to turn sound and notifications back on.');
+  $('#muteLbl').textContent = snd.checked ? 'SOUND' : 'MUTED';
+}
+$('#muteBtn').addEventListener('click', () => {
+  snd.checked = !snd.checked;
+  try { localStorage.setItem('peetiMuted', snd.checked ? '0' : '1'); } catch (e) { /* ignore */ }
+  renderMute();
+  if (snd.checked) { ensureAudio(); switchClick(); }
+});
+renderMute();
 
 function refreshNote() {
   if (!('Notification' in window)) { el.notify.hidden = true; return; }

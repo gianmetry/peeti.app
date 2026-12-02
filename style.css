@@ -618,3 +618,6 @@ body.plain {
   .plate { width: auto; }
   .tc .tvhint { font-size: .5rem; }
 }
+
+.chinlbl { text-align: center; font-size: .5rem; letter-spacing: .08em; margin: 10px 0 -8px; }
+@media (max-width: 560px) { .chinlbl { font-size: .46rem; letter-spacing: .05em; } }

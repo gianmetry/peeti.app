@@ -564,3 +564,9 @@ body.plain {
 .top .store { background: var(--plum); opacity: 1; }
 .top .store[aria-disabled="true"] { opacity: .92; }
 @media (max-width: 520px) { .wordmark { font-size: 2.3rem; } .wordmark > span { -webkit-text-stroke-width: 5px; } .tagline { font-size: .75rem; padding: 1px 9px 2px; } }
+
+/* Remote buttons run left to right and fill the space beside the switch. */
+.ctlrow { flex-wrap: nowrap; }
+.rctl { flex: 1; min-width: 0; justify-content: space-evenly; }
+@media (max-width: 560px) { .ctlrow { flex-wrap: wrap; } .rctl { flex: 1 1 100%; } }
+@media (max-width: 380px) { .plate { width: 100%; max-width: 190px; padding: 0 8px; } .wrap { padding-left: 10px; padding-right: 10px; } .mod { padding-left: 16px; padding-right: 16px; } }

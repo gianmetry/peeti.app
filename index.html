@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peeti: Your Pomodoro Pet</title>
+<meta name="description" content="Peeti is a pomodoro pet for iPhone and Apple Watch. Focus for 25 minutes, then feed, clean and care for a one-of-a-kind pet that grows over 30 days. Try the free web Focus timer.">
+<meta property="og:title" content="Peeti: Your Pomodoro Pet">
+<meta property="og:description" content="Focus for 25 minutes, then take care of your pet. Try the free Focus timer right in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://peeti.app/">
+<meta property="og:image" content="https://peeti.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a144d">
+<link rel="canonical" href="https://peeti.app/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-theme="space">
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<div class="wrap">
+
+  <header class="mod top">
+    <h1 class="logo">Peeti</h1>
+    <div class="themes" role="group" aria-label="Page background">
+      <span class="label">Background:</span>
+      <button class="pill" data-theme="space" aria-pressed="true">Deep Space</button>
+      <button class="pill" data-theme="ocean" aria-pressed="false">Under The Sea</button>
+      <button class="pill" data-theme="lava" aria-pressed="false">Lava Land</button>
+      <button class="pill" data-theme="cave" aria-pressed="false">Crystal Cave</button>
+      <button class="pill" data-theme="rainbow" aria-pressed="false">Rainbow Sky</button>
+    </div>
+  </header>
+
+  <div class="ticker" aria-hidden="true"><span>&#9733; NEW! Peeti: Your Pomodoro Pet for iPhone and Apple Watch &#9733; Focus for 25 minutes, then feed, clean and love your pet &#9733; Every name draws a different Peeti &#9733; No ads. No account. No tracking. &#9733; Try the free Focus timer below &#9733;</span></div>
+
+  <noscript><div class="mod lemon">This page uses a little JavaScript for the animated pet and the Focus timer. Everything else works without it.</div></noscript>
+
+  <section class="hero">
+    <div class="mod lemon">
+      <h1>Your Pomodoro Pet</h1>
+      <p class="lead">Focus for 25 minutes. Then feed, clean and cuddle a one-of-a-kind pet that grows up over 30 days.</p>
+      <p>Peeti is a tiny doodle companion for iPhone and Apple Watch. Work in focused sessions, take care of your pet in between, and watch a character that is truly yours grow, dream and graduate.</p>
+      <div class="cta">
+        <a class="pill store" id="store" href="#focus" aria-disabled="true"><small>Coming soon to the</small><b>App Store</b></a>
+        <a class="pill aquabtn" href="#focus">Try the Focus timer &darr;</a>
+      </div>
+      <div class="rainbow-rule" style="margin-top:18px"></div>
+      <p class="small" style="margin-top:12px">For iPhone (iOS 17 and up) with an Apple Watch companion. Free to download.</p>
+    </div>
+
+    <div class="mod sky">
+      <div class="stage"><canvas id="heroPet" width="320" height="320" aria-label="An animated Peeti drawn from the name you type"></canvas></div>
+      <div class="status" id="status" aria-live="polite"></div>
+      <div class="controls">
+        <div class="row">
+          <label for="petName">Name your Peeti:</label>
+          <input id="petName" type="text" value="Peeti" maxlength="14" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="row" id="moods" role="group" aria-label="Mood"></div>
+        <div class="row" id="swatches" role="group" aria-label="Color"><label>Color:</label></div>
+        <div class="row"><label for="age">Age:</label><input id="age" type="range" min="0" max="30" value="7"><b id="ageLabel">Day 7</b></div>
+      </div>
+      <p class="small" style="margin:10px 0 0">Every name draws a different Peeti, and the same name always draws the same one. Try yours!</p>
+    </div>
+  </section>
+
+  <section class="mod mint timer" id="focus">
+    <div>
+      <div class="stage"><canvas id="deskPet" width="260" height="260" aria-label="Peeti at its desk while you focus"></canvas></div>
+      <div class="status" id="deskStatus" aria-live="polite"></div>
+    </div>
+    <div>
+      <h2>Free Focus Timer</h2>
+      <p>25 minutes of focus, then a 5 minute rest. Peeti works at its desk while you do, then takes a nap. It keeps your streak right in this browser.</p>
+      <div class="tabs" role="group" aria-label="Timer mode">
+        <button class="pill" id="tabFocus" aria-pressed="true">Focus</button>
+        <button class="pill" id="tabRelax" aria-pressed="false">Relax</button>
+      </div>
+      <div class="clock" id="clock" role="timer" aria-live="off">25:00</div>
+      <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
+      <div class="row">
+        <button class="pill" id="startBtn">Start</button>
+        <button class="pill pinkbtn" id="resetBtn">Reset</button>
+        <button class="pill aquabtn" id="skipBtn">Skip</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="statToday">0</b><span>sessions today</span></div>
+        <div class="stat"><b id="statStreak">0</b><span>day streak</span></div>
+        <div class="stat"><b id="statTotal">0</b><span>focus minutes</span></div>
+      </div>
+      <div class="opts">
+        <label><input type="checkbox" id="optSound" checked> Chime</label>
+        <button class="pill" id="notifyBtn" style="font-size:.85rem;padding:.25em .8em">Enable alerts</button>
+        <span class="small" id="notifyNote"></span>
+      </div>
+      <p class="small" style="margin-top:12px">The countdown also shows in your tab title, so you can keep working in other tabs. The app adds the real Peeti: care, dreams, levels and a leaderboard.</p>
+    </div>
+  </section>
+
+  <section class="mod">
+    <h2>How Peeti works</h2>
+    <div class="grid">
+      <div class="card c1"><div class="num">1</div><h3>Name it</h3><p>Your pet's name decides its body, ears, markings and wobbly pen line. No two names look alike.</p></div>
+      <div class="card c2"><div class="num">2</div><h3>Care for it</h3><p>Feed, Clean, Nurture and Chill keep Peeti happy. Train five skills and your pet takes on the color of its strongest.</p></div>
+      <div class="card c3"><div class="num">3</div><h3>Focus</h3><p>Flip the switch to Focus and Peeti sits down at its desk for a 25 minute session. Finish sessions to earn XP and bonus rewards.</p></div>
+      <div class="card c4"><div class="num">4</div><h3>Dream and grow</h3><p>After a round of care, Peeti drifts off to dream. Reach day 30 and it graduates in a tiny cap.</p></div>
+    </div>
+  </section>
+
+  <section class="mod peach">
+    <h2>Packed with Peeti</h2>
+    <div class="grid">
+      <div class="card c5" style="background:#fff"><h3>&#9201; Timers everywhere</h3><p>Your session keeps counting on the Lock Screen, in the Dynamic Island and on your wrist.</p></div>
+      <div class="card" style="background:#fff"><h3>&#8986; Apple Watch</h3><p>A Watch app, widgets and a complication keep Peeti close, with a glance at its mood.</p></div>
+      <div class="card" style="background:#fff"><h3>&#128225; Nearby Peetis</h3><p>Hang out with Peetis around you over Bluetooth to lift your pet's mood and social skills.</p></div>
+      <div class="card" style="background:#fff"><h3>&#127942; Graduate and rank</h3><p>Finish your 30 days and your pet joins the Game Center leaderboard of top graduates.</p></div>
+      <div class="card" style="background:#fff"><h3>&#127752; Five worlds</h3><p>Deep Space, Under The Sea, Lava Land, Crystal Cave and Rainbow Sky. Try them with the buttons up top.</p></div>
+      <div class="card" style="background:#fff"><h3>&#128274; Private by design</h3><p>No ads, no account, no tracking. Your pet lives on your device.</p></div>
+    </div>
+    <div class="skills" aria-label="Skills your pet can train">
+      <span style="background:var(--lemon)">Intelligence</span><span style="background:var(--mint)">Endurance</span><span style="background:var(--sky)">Self Care</span><span style="background:#ffd1e8">Charisma</span><span style="background:#e6d8ff">Agility</span>
+    </div>
+  </section>
+
+  <footer class="mod lilac">
+    <div class="rainbow-rule"></div>
+    <nav aria-label="Footer">
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="https://labs.gianmetry.com/">Gianmetry Labs</a>
+    </nav>
+    <div class="badges" style="justify-content:center;margin:10px 0">
+      <span class="badge">NO ADS NO TRACKING</span>
+      <span class="badge">BEST VIEWED IN ANY BROWSER</span>
+      <span class="badge">MADE IN LOS ANGELES</span>
+    </div>
+    <p class="small">&copy; 2026 Gianmarco Pastore, Gianmetry Labs. Peeti and the doodles are hand made. Apple, iPhone, Apple Watch and App Store are trademarks of Apple Inc.</p>
+  </footer>
+
+</div>
+
+<script src="/peeti.js"></script>
+</body>
+</html>

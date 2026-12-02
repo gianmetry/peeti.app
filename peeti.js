@@ -757,10 +757,9 @@ const COLORS = [['Aqua', C.aqua], ['Purple', C.purple], ['Red', C.red], ['Pink',
 
 const pet = { name: 'Peeti', color: C.aqua, age: 7 };
 const deskCanvas = $('#deskPet');
-const tvCanvas = $('#tvPet');
-let deskDims = fit(deskCanvas), tvDims = fit(tvCanvas);
+let deskDims = fit(deskCanvas);
 
-function refit() { deskDims = fit(deskCanvas); tvDims = fit(tvCanvas); dirty = true; }
+function refit() { deskDims = fit(deskCanvas); dirty = true; }
 
 const swatchEl = $('#swatches');
 COLORS.forEach(([label, col]) => {
@@ -823,7 +822,7 @@ function recordSession() {
   store.save(s);
 }
 
-let care = null; // the TV pet's current care action
+let care = null; // the demo pet's current care action
 const el = {
   clock: $('#clock'), fill: $('#tvfill'), tv: $('#tv'), modeLbl: $('#modeLabel'), start: $('#startBtn'), startLbl: $('#startLbl'), stop: $('#stopBtn'), reset: $('#resetBtn'), sw: $('#modeSwitch'), today: $('#statToday'), streak: $('#statStreak'), total: $('#statTotal'),
   sound: $('#optSound'), notify: $('#notifyBtn'), note: $('#notifyNote'), deskStatus: $('#deskStatus'),
@@ -865,7 +864,6 @@ function renderTimer() {
   el.modeLbl.textContent = tm.mode === 'focus' ? 'FOCUS' : 'RELAX';
   el.startLbl.textContent = tm.left < total && !tm.running ? 'RESUME' : 'START';
   el.start.disabled = tm.running;
-  if (care) $('#tvDay').textContent = care.msg;
   el.stop.disabled = !tm.running;
   el.sw.setAttribute('aria-checked', String(tm.mode === 'relax'));
   el.clock.setAttribute('aria-label', `${tm.mode === 'focus' ? 'Focus' : 'Relax'} timer ${fmt(tm.left)}`);
@@ -878,6 +876,7 @@ function renderTimer() {
   } else {
     el.deskStatus.textContent = tm.running ? `${name} is taking a nap... zzz` : `${name} could use a rest.`;
   }
+  if (care) el.deskStatus.textContent = care.msg;
   if (flashMsg && document.hidden) document.title = flashMsg;
   else document.title = tm.running ? `${fmt(tm.left)} ${tm.mode === 'focus' ? 'Focus' : 'Relax'} - Peeti` : ORIGINAL_TITLE;
   dirty = true;
@@ -964,7 +963,7 @@ el.sw.addEventListener('click', () => {
   el.sw.classList.remove('clicked'); void el.sw.offsetWidth; el.sw.classList.add('clicked');
 });
 
-// FEED / CLEAN / LOVE / CHILL: the demo pet on the TV does the thing.
+// FEED / CLEAN / LOVE / CHILL: the live demo pet does the thing.
 const CARE = {
   feed:  { act: 'eat',      dur: 2400, msg: 'NOM NOM!', tones: [520, 660, 520, 660] },
   clean: { act: 'wash',     dur: 2600, msg: 'SPLISH!',  tones: [880, 1100, 1320] },
@@ -993,7 +992,7 @@ document.querySelectorAll('.key[data-care]').forEach((b) => {
     const c = CARE[b.dataset.care];
     care = { act: c.act, msg: c.msg, t0: performance.now(), dur: reduce ? 1200 : c.dur };
     careSound(c.tones);
-    $('#tvDay').textContent = c.msg;
+    el.deskStatus.textContent = c.msg;
     dirty = true;
   });
 });
@@ -1059,8 +1058,7 @@ function frame(ts) {
       name: displayName(), mood: tm.running ? 'okay' : 'happy', color: pet.color, tick, still: reduce,
       action: tm.running ? 'read' : null, desk: true, steam: tm.running, ageDays: pet.age,
     };
-    paintPet(deskCanvas, deskDims, petOpts);
-    paintPet(tvCanvas, tvDims, act ? {
+    paintPet(deskCanvas, deskDims, act ? {
       name: displayName(), mood: 'happy', color: pet.color, tick, still: reduce, ageDays: pet.age, ...act,
     } : petOpts);
   }

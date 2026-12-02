@@ -101,6 +101,10 @@ document.querySelectorAll('[data-win]').forEach(function (el) {
   el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
 });
 
+document.querySelectorAll('[data-open]').forEach(function (el) {
+  el.addEventListener('click', function () { open(el.dataset.open, el); });
+});
+
 /* Display Properties style pop-up for changing the page background. */
 var THEMES = [
   ['space', 'Deep Space', 'linear-gradient(180deg,#03030a,#101040)'],

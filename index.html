@@ -15,7 +15,7 @@
 <link rel="canonical" href="https://peeti.app/">
 <link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=20261201j">
+<link rel="stylesheet" href="/style.css?v=20261201k">
 </head>
 <body data-theme="space">
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -74,21 +74,12 @@
                   <div class="clock" id="clock" role="timer" aria-live="off">25:00</div>
                   <div class="tvbar" aria-hidden="true"><i id="tvfill"></i></div>
                 </div>
-                <canvas class="tvpet" id="tvPet" width="160" height="160" aria-hidden="true"></canvas>
                 <div class="osd top" aria-hidden="true"><span id="tvName">PEETI</span><span id="tvDay">DAY 7</span></div>
                 <div class="osd bot" aria-hidden="true"><span class="rec"><i></i>REC</span><span id="tvDate">DEC 1</span></div>
                 <canvas class="noise" id="noise" width="64" height="48" aria-hidden="true"></canvas>
                 <div class="track" aria-hidden="true"></div>
                 <div class="crt" aria-hidden="true"></div>
               </div>
-              <div class="chinlbl etch" aria-hidden="true">TAP TO CARE FOR PEETI</div>
-              <div class="chin">
-                <button class="key k1" data-care="feed" title="Feed Peeti">FEED</button>
-                <button class="key k2" data-care="clean" title="Clean Peeti">CLEAN</button>
-                <button class="key k3" data-care="love" title="Love Peeti">LOVE</button>
-                <button class="key k4" data-care="chill" title="Chill Peeti">CHILL</button>
-              </div>
-
               <div class="statpanel" role="group" aria-label="Your focus stats">
                 <div class="sp"><span class="led7" id="statToday">0</span><b class="etch">SESSIONS TODAY</b></div>
                 <div class="sp"><span class="led7" id="statStreak">0</span><b class="etch">DAY STREAK</b></div>
@@ -119,6 +110,13 @@
         <div class="xpbody">
           <div class="stage"><canvas id="deskPet" width="280" height="280" aria-label="Your animated Peeti, drawn from its name"></canvas></div>
           <div class="status" id="deskStatus" aria-live="polite"></div>
+          <div class="chinlbl etch" aria-hidden="true">TAP TO CARE FOR PEETI</div>
+          <div class="chin" role="group" aria-label="Care for Peeti">
+            <button class="key k1" data-care="feed" title="Feed Peeti">FEED</button>
+            <button class="key k2" data-care="clean" title="Clean Peeti">CLEAN</button>
+            <button class="key k3" data-care="love" title="Love Peeti">LOVE</button>
+            <button class="key k4" data-care="chill" title="Chill Peeti">CHILL</button>
+          </div>
           <div class="controls">
             <div class="row" id="swatches" role="group" aria-label="Color"><label>Color:</label></div>
             <div class="row"><label for="age">Age:</label><input id="age" type="range" min="0" max="30" value="7"><b id="ageLabel">Day 7</b></div>
@@ -128,7 +126,7 @@
         </div>
       </div>
 
-      <div class="cta"><a class="pill aquabtn" href="#care">See how Peeti works &darr;</a></div>
+      <div class="cta"><button class="pill aquabtn" id="howBtn" data-open="food" aria-haspopup="dialog">See how Peeti works</button></div>
       <div class="rainbow-rule" style="margin-top:18px"></div>
       <p class="small" style="margin-top:12px">For iPhone (iOS 17 and up) with an Apple Watch companion. Free to download.</p>
     </div>
@@ -211,7 +209,7 @@
 
 </div>
 
-<script src="/peeti.js?v=20261201j"></script>
-<script src="/windows.js?v=20261201j"></script>
+<script src="/peeti.js?v=20261201k"></script>
+<script src="/windows.js?v=20261201k"></script>
 </body>
 </html>

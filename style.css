@@ -625,3 +625,7 @@ body.plain {
 /* "click for more" tags on the boxes that open pop-ups */
 .more { display: block; margin-top: 7px; font-size: .62rem; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; text-decoration: underline; opacity: .75; }
 [data-win]:hover .more, [data-win]:focus-visible .more { opacity: 1; }
+
+/* care keys now live in the demo window */
+.xpbody .chinlbl { margin: 8px 0 -4px; }
+.xpbody .chin { margin-top: 12px; }
